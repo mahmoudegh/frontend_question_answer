@@ -1,0 +1,831 @@
+{
+ "sections": [
+  {
+   "id": "html",
+   "title": {
+    "en": "HTML",
+    "ar": "HTML"
+   },
+   "items": [
+    {
+     "id": "what-is-the-difference-between-defer-and-async",
+     "q": {
+      "en": "What is the difference between `defer` and `async`?",
+      "ar": "ما الفرق بين `defer` و `async`؟"
+     },
+     "a": {
+      "en": "Both download the script without blocking parsing. `async` runs it as soon as it’s ready (order not guaranteed); `defer` runs it after parsing finishes, in order.",
+      "ar": "كلاهما يحمّل السكريبت بدون إيقاف الـ parsing. `async` ينفذه فور جاهزيته (بدون ترتيب مضمون)، و `defer` ينفذه بعد انتهاء تحليل الصفحة وبالترتيب."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "why-do-semantic-elements-matter",
+     "q": {
+      "en": "Why do semantic elements matter?",
+      "ar": "لماذا تهم الـ semantic elements؟"
+     },
+     "a": {
+      "en": "They describe meaning (`header`, `nav`, `main`, `article`), which improves SEO, screen-reader accessibility and code readability compared with generic `div`s.",
+      "ar": "لأنها تصف المعنى (`header`, `nav`, `main`, `article`) فتحسن الـ SEO وإمكانية الوصول لقارئات الشاشة ووضوح الكود مقارنة بالـ `div` العامة."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "css",
+   "title": {
+    "en": "CSS",
+    "ar": "CSS"
+   },
+   "items": [
+    {
+     "id": "flexbox-vs-grid-when-do-you-pick-each",
+     "q": {
+      "en": "Flexbox vs Grid: when do you pick each?",
+      "ar": "Flexbox أم Grid: ومتى تختار كل واحد؟"
+     },
+     "a": {
+      "en": "Flexbox is one-dimensional (a row or a column) and suits components and alignment. Grid is two-dimensional and suits page layouts.",
+      "ar": "Flexbox أحادي البعد (صف أو عمود) ومناسب للمكونات والمحاذاة. Grid ثنائي البعد ومناسب لتخطيط الصفحة."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "how-does-specificity-work",
+     "q": {
+      "en": "How does specificity work?",
+      "ar": "كيف تعمل الـ specificity؟"
+     },
+     "a": {
+      "en": "Inline styles beat IDs, which beat classes/attributes/pseudo-classes, which beat elements. On a tie, the later rule in source order wins.",
+      "ar": "الـ inline أقوى من الـ ID، ثم الـ class/attribute/pseudo-class، ثم الـ element. وعند التعادل تفوز القاعدة الأحدث ترتيبا في الكود."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "how-do-you-build-a-responsive-layout",
+     "q": {
+      "en": "How do you build a responsive layout?",
+      "ar": "كيف تبني تصميما responsive؟"
+     },
+     "a": {
+      "en": "Go mobile-first, use relative units, flexible Grid/Flex, media and container queries, and `clamp()` for fluid type and spacing.",
+      "ar": "ابدأ بالموبايل أولا، استخدم وحدات نسبية وGrid/Flex مرنة، وmedia وcontainer queries، و `clamp()` للخطوط والمسافات المرنة."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "javascript",
+   "title": {
+    "en": "JavaScript",
+    "ar": "JavaScript"
+   },
+   "items": [
+    {
+     "id": "what-is-a-closure",
+     "q": {
+      "en": "What is a closure?",
+      "ar": "ما هو الـ Closure؟"
+     },
+     "a": {
+      "en": "A function that remembers the variables of the scope where it was created, even after that scope has finished. Used for private state, factories and callbacks.",
+      "ar": "دالة تتذكر متغيرات النطاق الذي أُنشئت فيه حتى بعد انتهائه. تُستخدم للحالة الخاصة والـ factories والـ callbacks."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "explain-the-event-loop",
+     "q": {
+      "en": "Explain the Event Loop.",
+      "ar": "اشرح الـ Event Loop."
+     },
+     "a": {
+      "en": "JS runs on a single thread. The call stack runs sync code, then the loop drains microtasks (Promises) before taking the next macrotask (`setTimeout`, events).",
+      "ar": "جافاسكريبت تعمل بخيط واحد. الـ call stack ينفذ الكود المتزامن، ثم يُفرغ الـ loop الـ microtasks (Promises) قبل أخذ الـ macrotask التالي (`setTimeout`، الأحداث)."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "promise-all-vs-allsettled",
+     "q": {
+      "en": "`Promise.all` vs `allSettled`?",
+      "ar": "الفرق بين `Promise.all` و `allSettled`؟"
+     },
+     "a": {
+      "en": "`all` rejects as soon as one promise rejects. `allSettled` waits for all and returns each result’s status, never rejecting.",
+      "ar": "`all` ترفض فور فشل أي promise. أما `allSettled` فتنتظر الجميع وترجع حالة كل نتيجة دون أن ترفض."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "debounce-vs-throttle",
+     "q": {
+      "en": "Debounce vs Throttle?",
+      "ar": "الفرق بين Debounce و Throttle؟"
+     },
+     "a": {
+      "en": "Debounce runs the function after the calls stop for N ms (search input). Throttle runs it at most once every N ms (scroll, resize).",
+      "ar": "الـ Debounce ينفذ الدالة بعد توقف الاستدعاءات N ملي ثانية (البحث). والـ Throttle ينفذها مرة كل N ملي ثانية كحد أقصى (scroll, resize)."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "var-vs-let-vs-const",
+     "q": {
+      "en": "`var` vs `let` vs `const`?",
+      "ar": "الفرق بين `var` و `let` و `const`؟"
+     },
+     "a": {
+      "en": "`var` is function-scoped and initialized as `undefined` when hoisted. `let` and `const` are also hoisted but block-scoped, and can’t be accessed before their declaration (temporal dead zone); `const` can’t be reassigned.",
+      "ar": "`var` على مستوى الدالة وتُهيّأ بـ `undefined` عند الـ hoisting. أما `let` و `const` فيتم لهما hoisting أيضا لكن على مستوى الـ block ولا يمكن الوصول إليهما قبل التصريح (temporal dead zone)، و `const` لا يمكن إعادة إسنادها."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-is-event-delegation",
+     "q": {
+      "en": "What is event delegation?",
+      "ar": "ما هو الـ Event Delegation؟"
+     },
+     "a": {
+      "en": "Attach one listener to a parent and handle child events through bubbling using `event.target`. Saves memory and works for dynamic elements.",
+      "ar": "وضع listener واحد على العنصر الأب والتعامل مع أحداث الأبناء عبر الـ bubbling باستخدام `event.target`. يوفر الذاكرة ويعمل مع العناصر الديناميكية."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-is-this-in-javascript",
+     "q": {
+      "en": "What is `this` in JavaScript?",
+      "ar": "ما هو `this` في جافاسكريبت؟"
+     },
+     "a": {
+      "en": "It depends on how a function is called: the object before the dot, the new object with `new`, or an explicit one via `call`/`apply`/`bind`. A plain call gives `undefined` in strict mode (`globalThis` otherwise). Arrow functions inherit `this` from their surrounding scope.",
+      "ar": "يعتمد على طريقة استدعاء الدالة: الكائن قبل النقطة، أو الكائن الجديد مع `new`، أو كائن محدد عبر `call`/`apply`/`bind`. والاستدعاء العادي يعطي `undefined` في الـ strict mode (و `globalThis` خارجه). الـ arrow functions ترث `this` من النطاق المحيط."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "async-await-vs-promises",
+     "q": {
+      "en": "`async/await` vs Promises?",
+      "ar": "الفرق بين `async/await` و Promises؟"
+     },
+     "a": {
+      "en": "`async/await` is syntax over Promises that makes async code read like sync code, with errors handled by `try/catch`. Use `Promise.all` to run independent tasks in parallel.",
+      "ar": "`async/await` صيغة فوق الـ Promises تجعل الكود غير المتزامن يُقرأ كالمتزامن، والأخطاء تُعالج بـ `try/catch`. استخدم `Promise.all` لتشغيل مهام مستقلة بالتوازي."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "shallow-copy-vs-deep-copy",
+     "q": {
+      "en": "Shallow copy vs deep copy?",
+      "ar": "الفرق بين Shallow copy و Deep copy؟"
+     },
+     "a": {
+      "en": "A shallow copy (`{...obj}`) copies only the top level, so nested objects are still shared. A deep copy duplicates everything, e.g. with `structuredClone(obj)`, which can’t clone functions.",
+      "ar": "الـ Shallow copy (`{...obj}`) تنسخ المستوى الأول فقط وتبقى الكائنات المتداخلة مشتركة. أما الـ Deep copy فتنسخ كل شيء مثل `structuredClone(obj)`، لكنها لا تستطيع نسخ الدوال."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "oop",
+   "title": {
+    "en": "OOP",
+    "ar": "البرمجة الكائنية (OOP)"
+   },
+   "items": [
+    {
+     "id": "what-are-the-four-pillars-of-oop",
+     "q": {
+      "en": "What are the four pillars of OOP?",
+      "ar": "ما هي أعمدة الـ OOP الأربعة؟"
+     },
+     "a": {
+      "en": "Encapsulation (hide internal state), Abstraction (expose only what’s needed), Inheritance (reuse behavior from a parent), Polymorphism (same interface, different behavior).",
+      "ar": "التغليف Encapsulation (إخفاء الحالة الداخلية)، التجريد Abstraction (إظهار المطلوب فقط)، الوراثة Inheritance (إعادة استخدام سلوك الأب)، تعدد الأشكال Polymorphism (نفس الواجهة بسلوك مختلف)."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "how-does-oop-work-in-javascript-class-vs-prototype",
+     "q": {
+      "en": "How does OOP work in JavaScript (class vs prototype)?",
+      "ar": "كيف يعمل الـ OOP في جافاسكريبت (class مقابل prototype)؟"
+     },
+     "a": {
+      "en": "ES6 `class` is mostly syntax over prototype-based inheritance: methods live on the `prototype`, and objects look up missing properties through the prototype chain.",
+      "ar": "الـ `class` في ES6 هو في الأساس صياغة أبسط فوق الوراثة بالـ prototype: الدوال تعيش على الـ `prototype`، والكائنات تبحث عن الخصائص الناقصة عبر الـ prototype chain."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "how-do-you-do-encapsulation-in-js",
+     "q": {
+      "en": "How do you do encapsulation in JS?",
+      "ar": "كيف تطبق التغليف في جافاسكريبت؟"
+     },
+     "a": {
+      "en": "Use private fields (`#balance`), getters/setters, or closures, so state can only change through the class’s public methods.",
+      "ar": "باستخدام الـ private fields (`#balance`) والـ getters/setters أو الـ closures، فلا تتغير الحالة إلا عبر دوال الكلاس العامة."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "composition-vs-inheritance",
+     "q": {
+      "en": "Composition vs inheritance?",
+      "ar": "الـ Composition أم الـ Inheritance؟"
+     },
+     "a": {
+      "en": "Inheritance models “is-a” and creates tight coupling. Composition models “has-a” by combining small objects/functions, which is more flexible. Prefer composition (Vue composables and React hooks follow it).",
+      "ar": "الوراثة تعبر عن “is-a” وتسبب ارتباطا قويا. أما الـ Composition فتعبر عن “has-a” بدمج كائنات/دوال صغيرة وهي أكثر مرونة. فضّل الـ Composition (الـ composables في Vue والـ hooks في React تتبعها)."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-is-solid",
+     "q": {
+      "en": "What is SOLID?",
+      "ar": "ما هو SOLID؟"
+     },
+     "a": {
+      "en": "Five design principles: Single responsibility, Open/closed, Liskov substitution, Interface segregation, Dependency inversion. They keep code maintainable and easy to test.",
+      "ar": "خمسة مبادئ تصميم: Single responsibility، Open/closed، Liskov substitution، Interface segregation، Dependency inversion. تجعل الكود سهل الصيانة والاختبار."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "design-patterns",
+   "title": {
+    "en": "Design Patterns",
+    "ar": "أنماط التصميم (Design Patterns)"
+   },
+   "items": [
+    {
+     "id": "what-are-design-patterns-and-why-use-them",
+     "q": {
+      "en": "What are design patterns and why use them?",
+      "ar": "ما هي الـ Design Patterns ولماذا نستخدمها؟"
+     },
+     "a": {
+      "en": "Reusable, proven solutions to common design problems. They give teams a shared vocabulary and make code easier to maintain, but forcing a pattern where it isn’t needed only adds complexity.",
+      "ar": "حلول مجربة وقابلة لإعادة الاستخدام لمشكلات تصميم شائعة. توفر لغة مشتركة للفريق وتسهّل الصيانة، لكن فرض نمط في مكان لا يحتاجه يضيف تعقيدا بلا فائدة."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-are-the-three-categories-of-design-patterns",
+     "q": {
+      "en": "What are the three categories of design patterns?",
+      "ar": "ما هي الأنواع الثلاثة للـ Design Patterns؟"
+     },
+     "a": {
+      "en": "Creational (object creation: Singleton, Factory, Builder), Structural (composing objects: Adapter, Decorator, Facade, Proxy) and Behavioral (communication between objects: Observer, Strategy, Command, Iterator).",
+      "ar": "Creational (إنشاء الكائنات: Singleton, Factory, Builder)، وStructural (تركيب الكائنات: Adapter, Decorator, Facade, Proxy)، وBehavioral (التواصل بين الكائنات: Observer, Strategy, Command, Iterator)."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-is-the-singleton-pattern-and-what-are-its-drawbacks",
+     "q": {
+      "en": "What is the Singleton pattern and what are its drawbacks?",
+      "ar": "ما هو الـ Singleton وما عيوبه؟"
+     },
+     "a": {
+      "en": "It guarantees a single instance with a global access point, e.g. a config or store. Drawbacks: hidden global state, tight coupling and harder testing. In JavaScript, an ES module is evaluated once, so it already behaves like a singleton.",
+      "ar": "يضمن وجود نسخة واحدة فقط مع نقطة وصول عامة، مثل الإعدادات أو الـ store. عيوبه: حالة عامة مخفية وارتباط قوي وصعوبة في الاختبار. في جافاسكريبت الـ ES module يُنفَّذ مرة واحدة فيعمل كـ singleton."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-is-the-factory-pattern",
+     "q": {
+      "en": "What is the Factory pattern?",
+      "ar": "ما هو الـ Factory pattern؟"
+     },
+     "a": {
+      "en": "A function or class that creates objects without exposing the creation logic, so callers depend on an interface instead of concrete classes, e.g. `createButton('primary')` returning the right variant.",
+      "ar": "دالة أو كلاس تنشئ الكائنات دون كشف تفاصيل الإنشاء، فيعتمد المستدعي على واجهة وليس على كلاسات محددة، مثل `createButton('primary')` التي ترجع النسخة المناسبة."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-is-the-observer-pattern",
+     "q": {
+      "en": "What is the Observer pattern?",
+      "ar": "ما هو الـ Observer pattern؟"
+     },
+     "a": {
+      "en": "A subject keeps a list of observers and notifies them whenever its state changes. DOM events (`addEventListener`), `EventEmitter` and RxJS observables all follow this idea.",
+      "ar": "كائن (subject) يحتفظ بقائمة من الـ observers ويُخطرهم عند تغير حالته. أحداث الـ DOM (`addEventListener`) و `EventEmitter` وRxJS كلها تعتمد على هذه الفكرة."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "observer-vs-pub-sub",
+     "q": {
+      "en": "Observer vs Pub/Sub?",
+      "ar": "الفرق بين Observer و Pub/Sub؟"
+     },
+     "a": {
+      "en": "In Observer, the subject knows its observers and calls them directly. In Pub/Sub, publishers and subscribers don’t know each other and communicate through a broker or event bus, so they are more decoupled.",
+      "ar": "في الـ Observer يعرف الـ subject مراقِبيه ويستدعيهم مباشرة. أما في Pub/Sub فلا يعرف الناشر والمشترك بعضهما ويتواصلان عبر broker أو event bus، فالارتباط بينهما أضعف."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-is-the-strategy-pattern",
+     "q": {
+      "en": "What is the Strategy pattern?",
+      "ar": "ما هو الـ Strategy pattern؟"
+     },
+     "a": {
+      "en": "It defines interchangeable algorithms behind the same interface and picks one at runtime (e.g. different validation or sorting rules), replacing long `if/else` or `switch` chains.",
+      "ar": "يعرّف خوارزميات قابلة للتبديل خلف نفس الواجهة ويختار واحدة وقت التشغيل (مثل قواعد validation أو sorting مختلفة)، بدل سلاسل `if/else` أو `switch` الطويلة."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-is-the-decorator-pattern",
+     "q": {
+      "en": "What is the Decorator pattern?",
+      "ar": "ما هو الـ Decorator pattern؟"
+     },
+     "a": {
+      "en": "It adds behavior to an object or function by wrapping it, without modifying the original, e.g. a `withLogging(fn)` wrapper, higher-order functions or React higher-order components.",
+      "ar": "يضيف سلوكا لكائن أو دالة بتغليفها دون تعديل الأصل، مثل `withLogging(fn)` أو الـ higher-order functions أو الـ higher-order components في React."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "adapter-vs-facade-vs-proxy",
+     "q": {
+      "en": "Adapter vs Facade vs Proxy?",
+      "ar": "الفرق بين Adapter و Facade و Proxy؟"
+     },
+     "a": {
+      "en": "Adapter converts one interface into another (wrapping a third-party API). Facade offers a simpler interface over a complex subsystem. Proxy has the same interface as its target but controls access to it, as Vue 3 does with `Proxy` for reactivity.",
+      "ar": "الـ Adapter يحوّل واجهة إلى أخرى (مثل تغليف API خارجي). الـ Facade يقدم واجهة أبسط فوق نظام معقد. الـ Proxy له نفس واجهة الهدف لكنه يتحكم في الوصول إليه، كما يفعل Vue 3 بـ `Proxy` في الـ reactivity."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-is-the-module-pattern",
+     "q": {
+      "en": "What is the Module pattern?",
+      "ar": "ما هو الـ Module pattern؟"
+     },
+     "a": {
+      "en": "It encapsulates private state and exposes only a public API. It was done with IIFEs and closures, and today ES modules (`import` / `export`) provide it natively.",
+      "ar": "يغلّف الحالة الخاصة ويكشف واجهة عامة فقط. كان يُنفَّذ بالـ IIFE والـ closures، واليوم توفره الـ ES modules (`import` / `export`) بشكل مدمج."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "mvc-vs-mvvm-vs-flux",
+     "q": {
+      "en": "MVC vs MVVM vs Flux?",
+      "ar": "الفرق بين MVC و MVVM و Flux؟"
+     },
+     "a": {
+      "en": "MVC splits Model, View and Controller. MVVM binds the View to a ViewModel, usually two-way (Vue was partly inspired by it). Flux/Redux enforces one-way data flow: action, reducer, store, view.",
+      "ar": "الـ MVC يفصل بين Model وView وController. الـ MVVM يربط الـ View بـ ViewModel غالبا باتجاهين (واستلهم منه Vue جزئيا). أما Flux/Redux فيفرض تدفقا أحادي الاتجاه: action ثم reducer ثم store ثم view."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-is-dependency-injection",
+     "q": {
+      "en": "What is dependency injection?",
+      "ar": "ما هو الـ Dependency Injection؟"
+     },
+     "a": {
+      "en": "Passing an object’s dependencies in from outside instead of creating them inside, which reduces coupling and makes testing easy with mocks. Vue’s `provide`/`inject` is one form of it.",
+      "ar": "تمرير اعتماديات الكائن من الخارج بدل إنشائها بداخله، مما يقلل الارتباط ويسهّل الاختبار بالـ mocks. الـ `provide`/`inject` في Vue شكل منه."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "typescript",
+   "title": {
+    "en": "TypeScript",
+    "ar": "TypeScript"
+   },
+   "items": [
+    {
+     "id": "type-vs-interface",
+     "q": {
+      "en": "`type` vs `interface`?",
+      "ar": "الفرق بين `type` و `interface`؟"
+     },
+     "a": {
+      "en": "Both describe shapes. `interface` can be extended and merged (declaration merging); `type` also supports unions, intersections and primitives. Use `interface` for object contracts, `type` for unions.",
+      "ar": "كلاهما يصف شكل البيانات. الـ `interface` تقبل الـ extend والدمج (declaration merging)، والـ `type` تدعم أيضا الـ unions والـ intersections. استخدم `interface` لعقود الكائنات و `type` للـ unions."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-are-generics",
+     "q": {
+      "en": "What are Generics?",
+      "ar": "ما هي الـ Generics؟"
+     },
+     "a": {
+      "en": "Type parameters that make code reusable and type-safe, e.g. `function first<T>(arr: T[]): T | undefined`. The type is inferred from the arguments or given explicitly by the caller.",
+      "ar": "معاملات للأنواع تجعل الكود قابلا لإعادة الاستخدام وآمنا نوعيا، مثل `function first<T>(arr: T[]): T | undefined`. يُستنتج النوع من المدخلات أو يحدده المستدعي صراحة."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "any-vs-unknown",
+     "q": {
+      "en": "`any` vs `unknown`?",
+      "ar": "الفرق بين `any` و `unknown`؟"
+     },
+     "a": {
+      "en": "`any` turns off type checking. `unknown` accepts any value but forces you to narrow its type before use, so it’s the safe choice.",
+      "ar": "`any` تلغي فحص الأنواع. أما `unknown` فتقبل أي قيمة لكن تجبرك على تضييق النوع قبل الاستخدام، فهي الخيار الآمن."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "vue-js",
+   "title": {
+    "en": "Vue.js",
+    "ar": "Vue.js"
+   },
+   "items": [
+    {
+     "id": "options-api-vs-composition-api",
+     "q": {
+      "en": "Options API vs Composition API?",
+      "ar": "الفرق بين Options API و Composition API؟"
+     },
+     "a": {
+      "en": "Options groups code by option type (`data`, `methods`). Composition groups it by feature, enabling reusable composables and better TypeScript support.",
+      "ar": "الـ Options تجمع الكود حسب النوع (`data`, `methods`). أما الـ Composition فتجمعه حسب الميزة، مما يتيح composables قابلة لإعادة الاستخدام ودعما أفضل لـ TypeScript."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "ref-vs-reactive",
+     "q": {
+      "en": "`ref` vs `reactive`?",
+      "ar": "الفرق بين `ref` و `reactive`؟"
+     },
+     "a": {
+      "en": "`ref` wraps any value and is accessed via `.value` in script. `reactive` makes an object deeply reactive via Proxy, but loses reactivity if destructured.",
+      "ar": "`ref` يغلّف أي قيمة ويُوصل إليها بـ `.value` في السكريبت. و `reactive` يجعل الكائن reactive بعمق عبر Proxy، لكن يفقد الـ reactivity عند الـ destructuring."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "computed-vs-watch",
+     "q": {
+      "en": "`computed` vs `watch`?",
+      "ar": "الفرق بين `computed` و `watch`؟"
+     },
+     "a": {
+      "en": "`computed` derives a cached value from other state. `watch` runs side effects (API calls, storage) when something changes.",
+      "ar": "`computed` تشتق قيمة مخزنة مؤقتا من حالة أخرى. و `watch` تنفذ side effects (طلبات API، تخزين) عند تغير شيء."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "v-if-vs-v-show",
+     "q": {
+      "en": "`v-if` vs `v-show`?",
+      "ar": "الفرق بين `v-if` و `v-show`؟"
+     },
+     "a": {
+      "en": "`v-if` creates or destroys the element (costly toggling, cheap initial). `v-show` only toggles `display`, so it’s better for frequent toggles.",
+      "ar": "`v-if` تنشئ العنصر أو تحذفه (تبديل مكلف وبداية أرخص). و `v-show` تبدل `display` فقط فهي أفضل للتبديل المتكرر."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "pinia-vs-vuex",
+     "q": {
+      "en": "Pinia vs Vuex?",
+      "ar": "الفرق بين Pinia و Vuex؟"
+     },
+     "a": {
+      "en": "Pinia is the official, lighter successor: no mutations, full TypeScript support, a simple Composition-style API and devtools support.",
+      "ar": "Pinia هو البديل الرسمي الأخف: بدون mutations، ودعم كامل لـ TypeScript، وواجهة بسيطة بأسلوب Composition ودعم للـ devtools."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-is-a-composable",
+     "q": {
+      "en": "What is a composable?",
+      "ar": "ما هو الـ Composable؟"
+     },
+     "a": {
+      "en": "A function that uses Composition API features (`ref`, `computed`, `watch`) to encapsulate reusable stateful logic, e.g. `useFetch` or `useMouse`.",
+      "ar": "دالة تستخدم ميزات الـ Composition API (`ref`, `computed`, `watch`) لتغليف منطق له حالة وقابل لإعادة الاستخدام مثل `useFetch` أو `useMouse`."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "nuxt-js",
+   "title": {
+    "en": "Nuxt.js",
+    "ar": "Nuxt.js"
+   },
+   "items": [
+    {
+     "id": "ssr-vs-ssg-vs-spa-in-nuxt",
+     "q": {
+      "en": "SSR vs SSG vs SPA in Nuxt?",
+      "ar": "الفرق بين SSR و SSG و SPA في Nuxt؟"
+     },
+     "a": {
+      "en": "SSR renders HTML per request, SSG pre-renders pages at build time, SPA renders in the browser only. Nuxt route rules allow mixing them per route.",
+      "ar": "SSR يولّد الـ HTML عند كل طلب، SSG يولّد الصفحات وقت البناء، SPA يرسم في المتصفح فقط. و route rules في Nuxt تسمح بالدمج لكل مسار."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-is-a-hydration-mismatch",
+     "q": {
+      "en": "What is a hydration mismatch?",
+      "ar": "ما هي hydration mismatch؟"
+     },
+     "a": {
+      "en": "The server HTML differs from the first client render, e.g. because of `Date.now()`, random values, or content that depends on browser-only state such as `window` or `localStorage`. Fix it with `onMounted`, `<ClientOnly>` or stable values.",
+      "ar": "اختلاف الـ HTML القادم من السيرفر عن أول رسم في العميل، بسبب `Date.now()` أو قيم عشوائية أو محتوى يعتمد على حالة خاصة بالمتصفح مثل `window` أو `localStorage`. الحل: `onMounted` أو `<ClientOnly>` أو قيم ثابتة."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "usefetch-vs-useasyncdata-vs-fetch",
+     "q": {
+      "en": "`useFetch` vs `useAsyncData` vs `$fetch`?",
+      "ar": "الفرق بين `useFetch` و `useAsyncData` و `$fetch`؟"
+     },
+     "a": {
+      "en": "`useFetch` is `useAsyncData` + `$fetch`, with the server payload transferred to the client and request dedupe. `useAsyncData` wraps any async function. A bare `$fetch` in a component runs on both server and client, because the payload isn’t transferred.",
+      "ar": "`useFetch` هي `useAsyncData` + `$fetch` مع نقل نتيجة السيرفر للعميل ومنع تكرار الطلبات. `useAsyncData` تغلّف أي دالة async. أما `$fetch` وحدها داخل المكوّن فتُنفَّذ على السيرفر والعميل معا لأن النتيجة لا تُنقل."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "how-do-you-manage-seo-in-nuxt",
+     "q": {
+      "en": "How do you manage SEO in Nuxt?",
+      "ar": "كيف تدير الـ SEO في Nuxt؟"
+     },
+     "a": {
+      "en": "Render on the server (SSR/SSG) and set per-page meta with `useSeoMeta` / `useHead`, plus canonical URLs, Open Graph tags, a sitemap and structured data.",
+      "ar": "بالرسم على السيرفر (SSR/SSG) وضبط الـ meta لكل صفحة بـ `useSeoMeta` / `useHead`، مع canonical وOpen Graph وsitemap وstructured data."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "react-js",
+   "title": {
+    "en": "React.js",
+    "ar": "React.js"
+   },
+   "items": [
+    {
+     "id": "what-is-the-virtual-dom",
+     "q": {
+      "en": "What is the Virtual DOM?",
+      "ar": "ما هو الـ Virtual DOM؟"
+     },
+     "a": {
+      "en": "A lightweight JS copy of the UI. React diffs the new tree against the old one (reconciliation) and applies only the minimal real DOM changes.",
+      "ar": "نسخة JS خفيفة من الواجهة. يقارن React الشجرة الجديدة بالقديمة (reconciliation) ويطبق أقل تغييرات ممكنة على الـ DOM الحقيقي."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "useeffect-vs-uselayouteffect",
+     "q": {
+      "en": "`useEffect` vs `useLayoutEffect`?",
+      "ar": "الفرق بين `useEffect` و `useLayoutEffect`؟"
+     },
+     "a": {
+      "en": "`useEffect` usually runs after the browser paints (most side effects). `useLayoutEffect` runs synchronously after DOM updates but before paint, for measuring layout and avoiding flicker.",
+      "ar": "`useEffect` تعمل غالبا بعد رسم المتصفح للشاشة (أغلب الـ side effects). و `useLayoutEffect` تعمل بشكل متزامن بعد تحديث الـ DOM وقبل الرسم، لقياس التخطيط وتجنب الوميض."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "how-do-you-avoid-unnecessary-re-renders",
+     "q": {
+      "en": "How do you avoid unnecessary re-renders?",
+      "ar": "كيف تتجنب الـ re-renders غير الضرورية؟"
+     },
+     "a": {
+      "en": "Keep state close to where it’s used, split components, and use `React.memo`, `useMemo` and `useCallback` only where profiling shows a need (the React Compiler can automate much of this).",
+      "ar": "اجعل الـ state قريبا من مكان استخدامه، وقسّم المكونات، واستخدم `React.memo` و `useMemo` و `useCallback` فقط عند الحاجة بعد الـ profiling (ويمكن للـ React Compiler أتمتة جزء كبير من ذلك)."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "controlled-vs-uncontrolled-components",
+     "q": {
+      "en": "Controlled vs uncontrolled components?",
+      "ar": "الفرق بين Controlled و Uncontrolled components؟"
+     },
+     "a": {
+      "en": "Controlled inputs keep their value in React state (`value` + `onChange`). Uncontrolled inputs keep it in the DOM and are read through a `ref`.",
+      "ar": "الـ Controlled تحفظ قيمتها في state الخاص بـ React (`value` + `onChange`). والـ Uncontrolled تحفظها في الـ DOM وتُقرأ عبر `ref`."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "context-vs-redux-zustand",
+     "q": {
+      "en": "Context vs Redux/Zustand?",
+      "ar": "الفرق بين Context و Redux/Zustand؟"
+     },
+     "a": {
+      "en": "Context passes values down and re-renders all consumers on change, so it fits low-frequency data (theme, auth). Redux/Zustand give selectors, middleware and devtools for complex, frequently changing state.",
+      "ar": "الـ Context يمرر القيم للأسفل ويعيد رسم كل المستهلكين عند التغيير فهو مناسب للبيانات قليلة التغير (theme, auth). أما Redux/Zustand ففيهما selectors وmiddleware وdevtools للحالة المعقدة كثيرة التغير."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "next-js",
+   "title": {
+    "en": "Next.js",
+    "ar": "Next.js"
+   },
+   "items": [
+    {
+     "id": "server-vs-client-components",
+     "q": {
+      "en": "Server vs Client Components?",
+      "ar": "الفرق بين Server و Client Components؟"
+     },
+     "a": {
+      "en": "Server Components render on the server and their code isn’t sent to the browser. Add `\"use client\"` only when you need state, effects, event handlers or browser APIs.",
+      "ar": "الـ Server Components تُرسم على السيرفر ولا يُرسل كودها للمتصفح. أضف `\"use client\"` فقط عند الحاجة للـ state أو الـ effects أو معالجات الأحداث أو browser APIs."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "app-router-vs-pages-router",
+     "q": {
+      "en": "App Router vs Pages Router?",
+      "ar": "الفرق بين App Router و Pages Router؟"
+     },
+     "a": {
+      "en": "App Router (`app/`) is built on React Server Components with nested layouts, streaming and Server Actions. Pages Router uses `getServerSideProps` / `getStaticProps`.",
+      "ar": "الـ App Router (`app/`) مبني على React Server Components مع layouts متداخلة وstreaming وServer Actions. أما Pages Router فيستخدم `getServerSideProps` / `getStaticProps`."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-is-isr-and-how-does-revalidation-work",
+     "q": {
+      "en": "What is ISR and how does revalidation work?",
+      "ar": "ما هو ISR وكيف تعمل الـ revalidation؟"
+     },
+     "a": {
+      "en": "Static pages are regenerated in the background after a time window (`revalidate`) or on demand (`revalidatePath` / `revalidateTag`), so you get static speed with fresh data.",
+      "ar": "تُعاد توليد الصفحات الثابتة في الخلفية بعد مدة (`revalidate`) أو عند الطلب (`revalidatePath` / `revalidateTag`)، فتحصل على سرعة الـ static مع بيانات حديثة."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-are-server-actions",
+     "q": {
+      "en": "What are Server Actions?",
+      "ar": "ما هي الـ Server Actions؟"
+     },
+     "a": {
+      "en": "Async functions marked `\"use server\"` that run on the server and can be called from forms or components, replacing many hand-written API routes for mutations. Treat them like public endpoints: validate input and check authorization.",
+      "ar": "دوال async معلّمة بـ `\"use server\"` تعمل على السيرفر ويمكن استدعاؤها من الفورم أو المكونات، وتغني عن كثير من الـ API routes في عمليات التعديل. تعامل معها كأنها endpoints عامة: تحقق من المدخلات وصلاحيات المستخدم."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "performance-security",
+   "title": {
+    "en": "Performance & Security",
+    "ar": "الأداء والأمان"
+   },
+   "items": [
+    {
+     "id": "how-do-you-improve-core-web-vitals",
+     "q": {
+      "en": "How do you improve Core Web Vitals?",
+      "ar": "كيف تحسن Core Web Vitals؟"
+     },
+     "a": {
+      "en": "LCP: optimize hero images, fonts and server response. CLS: reserve space for images/ads. INP: split long tasks, debounce handlers and ship less JavaScript.",
+      "ar": "LCP: حسّن صورة الواجهة والخطوط واستجابة السيرفر. CLS: احجز مساحة للصور والإعلانات. INP: قسّم المهام الطويلة وقلل الـ JavaScript."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "xss-vs-csrf-and-how-to-prevent-them",
+     "q": {
+      "en": "XSS vs CSRF and how to prevent them?",
+      "ar": "الفرق بين XSS و CSRF وكيف تمنعهما؟"
+     },
+     "a": {
+      "en": "XSS injects malicious scripts into your page: escape output, avoid `innerHTML`, use CSP. CSRF tricks a logged-in user into sending requests: use SameSite cookies and CSRF tokens.",
+      "ar": "الـ XSS يحقن سكريبت خبيث في صفحتك: اعمل escape للمخرجات وتجنب `innerHTML` واستخدم CSP. والـ CSRF يخدع مستخدما مسجلا ليرسل طلبات: استخدم SameSite cookies وCSRF tokens."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    },
+    {
+     "id": "how-do-you-structure-a-large-frontend-project",
+     "q": {
+      "en": "How do you structure a large frontend project?",
+      "ar": "كيف تهيكل مشروع frontend كبير؟"
+     },
+     "a": {
+      "en": "Organize by feature, keep shared UI in a design system, separate data-fetching from presentation, enforce TypeScript, linting and tests, and review code consistently.",
+      "ar": "نظّم الكود حسب الـ feature، واجعل المكونات المشتركة في design system، وافصل جلب البيانات عن العرض، وفعّل TypeScript والـ linting والاختبارات، وراجع الكود باستمرار."
+     },
+     "updated": "2026-11-29",
+     "reviewed": "2026-11-29"
+    }
+   ]
+  }
+ ]
+}
