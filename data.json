@@ -14,11 +14,11 @@
       "ar": "ما الفرق بين `defer` و `async`؟"
      },
      "a": {
-      "en": "Both download the script without blocking parsing. `async` runs it as soon as it’s ready (order not guaranteed); `defer` runs it after parsing finishes, in order.",
-      "ar": "كلاهما يحمّل السكريبت بدون إيقاف الـ parsing. `async` ينفذه فور جاهزيته (بدون ترتيب مضمون)، و `defer` ينفذه بعد انتهاء تحليل الصفحة وبالترتيب."
+      "en": "A plain `<script>` blocks parsing and runs immediately in source order. `async` downloads without blocking and runs as soon as it’s ready (order not guaranteed); `defer` runs after parsing finishes, in order.",
+      "ar": "الـ `<script>` العادي يوقف تحليل الصفحة وينفذ فورًا بالترتيب. و `async` يحمّل دون حظر وينفذ فور جاهزيته (بدون ترتيب مضمون)، و `defer` ينفذ بعد انتهاء تحليل الصفحة وبالترتيب."
      },
-     "updated": "2026-11-29",
-     "reviewed": "2026-11-29"
+     "updated": "2026-11-30",
+     "reviewed": "2026-11-30"
     },
     {
      "id": "why-do-semantic-elements-matter",
@@ -32,6 +32,32 @@
      },
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
+    },
+    {
+     "id": "what-are-data-attributes-and-when-do-you-use-them",
+     "q": {
+      "en": "What are `data-*` attributes and when do you use them?",
+      "ar": "ما هي سمات `data-*` ومتى تستخدمها؟"
+     },
+     "a": {
+      "en": "Any attribute whose name starts with `data-` stores extra info on a standard HTML element. Read it in JavaScript via `element.dataset`, and use it only for non-visible data, since assistive tech and crawlers may not see it.",
+      "ar": "أي سمة يبدأ اسمها بـ `data-` تخزن معلومات إضافية على عنصر HTML قياسي. اقرأها في جافاسكريبت عبر `element.dataset`، واستخدمها للبيانات غير المرئية فقط، لأن تقنيات المساعدة ومقاربي البحث قد لا يروها."
+     },
+     "updated": "2026-11-30",
+     "reviewed": "2026-11-30"
+    },
+    {
+     "id": "how-do-you-make-a-web-page-accessible-a11y",
+     "q": {
+      "en": "How do you make a web page accessible (a11y)?",
+      "ar": "كيف تجعل صفحة الويب في متناول الجميع (إمكانية الوصول)؟"
+     },
+     "a": {
+      "en": "Use the right HTML element for each purpose, add text alternatives for images, ensure keyboard navigation works, and check color contrast. Semantic HTML and ARIA attributes help assistive technologies understand the page.",
+      "ar": "استخدم عنصر HTML مناسبًا لكل غرض، وأضف بدائل نصية للصور، وتأكد من عمل التنقل عبر لوحة المفاتيح، وتحقق من تباين الألوان. تساعد الـ HTML الدلالية وسمات ARIA تقنيات المساعدة في فهم الصفحة."
+     },
+     "updated": "2026-11-30",
+     "reviewed": "2026-11-30"
     }
    ]
   },
@@ -80,6 +106,32 @@
      },
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
+    },
+    {
+     "id": "css-box-model-and-box-sizing",
+     "q": {
+      "en": "How does the CSS box model work, and what does `box-sizing: border-box` change?",
+      "ar": "كيف يعمل نموذج الصندوق في CSS، وماذا يغير `box-sizing: border-box`؟"
+     },
+     "a": {
+      "en": "By default (`content-box`), width and height cover only the content, and padding and border are added on top. `border-box` includes padding and border in the width and height, so the element stays the size you set.",
+      "ar": "بشكل افتراضي (`content-box`)، العرض والارتفاع يغطيان المحتوى فقط، ويتم إضافة الحاشية والحد فوقهما. مع `border-box`، يشمل العرض والارتفاع الحاشية والحد، فيحتفظ العنصر بالحجم الذي حددته."
+     },
+     "updated": "2026-11-30",
+     "reviewed": "2026-11-30"
+    },
+    {
+     "id": "position-relative-absolute-fixed-sticky",
+     "q": {
+      "en": "What is the difference between `position: relative`, `absolute`, `fixed` and `sticky`?",
+      "ar": "ما الفرق بين `position: relative` و `absolute` و `fixed` و `sticky`؟"
+     },
+     "a": {
+      "en": "`relative` offsets an element from its normal spot while keeping its space. `absolute` removes it from the flow and positions it near a positioned ancestor. `fixed` positions it relative to the viewport. `sticky` behaves like `relative`, then sticks once it hits a threshold.",
+      "ar": "`relative` ينزح العنصر عن موضعه الطبيعي ويبقي مساحته في الصفحة. `absolute` يزيل العنصر من التدفق ويضعه بالقرب من أقرب أب موضوع له. `fixed` يضعه بالنسبة إلى نافذة عرض المتصفح، ولا يتحرك عند التمرير. `sticky` يتصرف مثل `relative` حتى يصل إلى عتبة تمرير، ثم يلصق في مكانه."
+     },
+     "updated": "2026-11-30",
+     "reviewed": "2026-11-30"
     }
    ]
   },
@@ -206,6 +258,19 @@
      },
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
+    },
+    {
+     "id": "loose-vs-strict-equality",
+     "q": {
+      "en": "What is the difference between `==` and `===`?",
+      "ar": "ما الفرق بين `==` و `===`؟"
+     },
+     "a": {
+      "en": "`==` (loose equality) converts operands to a common type before comparing, so `\"1\" == 1` is true. `===` (strict equality) compares without type conversion, so operands of different types are never equal.",
+      "ar": "`==` (المساواة الضعيفة) تحول القيود إلى نوع مشترك قبل المقارنة، لذا `\"1\" == 1` صحيحة. و `===` (المساواة الصارمة) تقارن دون تحويل نوع، لذا القيود من أنواع مختلفة لا تساوي بعضها أبدًا."
+     },
+     "updated": "2026-11-30",
+     "reviewed": "2026-11-30"
     }
    ]
   },
@@ -684,11 +749,11 @@
       "ar": "كيف تتجنب الـ re-renders غير الضرورية؟"
      },
      "a": {
-      "en": "Keep state close to where it’s used, split components, and use `React.memo`, `useMemo` and `useCallback` only where profiling shows a need (the React Compiler can automate much of this).",
-      "ar": "اجعل الـ state قريبا من مكان استخدامه، وقسّم المكونات، واستخدم `React.memo` و `useMemo` و `useCallback` فقط عند الحاجة بعد الـ profiling (ويمكن للـ React Compiler أتمتة جزء كبير من ذلك)."
+      "en": "Keep state close to where it’s used, split components, and use `React.memo` for components, `useMemo` for values and `useCallback` for functions — only where profiling shows a need (the React Compiler can automate much of this).",
+      "ar": "اجعل الـ state قريبًا من مكان استخدامه، وقسّم المكونات، واستخدم `React.memo` للمكونات و `useMemo` للقيم و `useCallback` للدوال — فقط عند الحاجة بعد الـ profiling (ويمكن للـ React Compiler أتمتة جزء كبير من ذلك)."
      },
-     "updated": "2026-11-29",
-     "reviewed": "2026-11-29"
+     "updated": "2026-11-30",
+     "reviewed": "2026-11-30"
     },
     {
      "id": "controlled-vs-uncontrolled-components",
@@ -715,6 +780,32 @@
      },
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
+    },
+    {
+     "id": "why-are-keys-important-in-lists",
+     "q": {
+      "en": "Why are keys important in lists?",
+      "ar": "لماذا مهمة الـ keys في القوائم؟"
+     },
+     "a": {
+      "en": "Keys help React identify each item in a list so it can match items across re-renders when they are added, removed or reordered. Use a stable, unique ID from your data, never a random value or the array index if the list can change.",
+      "ar": "تساعد الـ keys React في تحديد كل عنصر في القائمة لمطابقة العناصر بين عمليات إعادة الرسم عند الإضافة أو الحذف أو إعادة الترتيب. استخدم معرفًا مستقرًا وفريدًا من بياناتك، ولا تستخدم قيمة عشوائية أو فهرس المصفوفة إذا كانت القائمة قابلة للتغيير."
+     },
+     "updated": "2026-11-30",
+     "reviewed": "2026-11-30"
+    },
+    {
+     "id": "how-does-the-useeffect-dependency-array-work",
+     "q": {
+      "en": "How does the `useEffect` dependency array work?",
+      "ar": "كيف تعمل قائمة التبعيات في `useEffect`؟"
+     },
+     "a": {
+      "en": "With `[]` the effect runs once after mount (plus once in development). With no array it runs after every commit. With `[value]` it runs after mount and again whenever `value` changes, and React cleans up the previous run first.",
+      "ar": "مع `[]` يُنفَّذ التأثير مرة واحدة عند تثبيت المكون (وبمرة إضافية في وضع التطوير). وبدون قائمة يُنفَّذ بعد كل عملية رسم. ومع `[value]` يُنفَّذ عند التثبيت وكذلك كلما تغيرت `value`، وينظّف React التشغيل السابق أولًا."
+     },
+     "updated": "2026-11-30",
+     "reviewed": "2026-11-30"
     }
    ]
   },
