@@ -27,11 +27,11 @@
       "ar": "لماذا تهم الـ semantic elements؟"
      },
      "a": {
-      "en": "They describe meaning (`header`, `nav`, `main`, `article`), which improves SEO, screen-reader accessibility and code readability compared with generic `div`s.",
-      "ar": "لأنها تصف المعنى (`header`, `nav`, `main`, `article`) فتحسن الـ SEO وإمكانية الوصول لقارئات الشاشة ووضوح الكود مقارنة بالـ `div` العامة."
+      "en": "Semantic elements (`header`, `nav`, `main`, `article`, `h1`) describe the meaning of their content, while non-semantic ones like `div` and `span` say nothing about it. Semantics improves SEO, screen-reader navigation and code readability.",
+      "ar": "الـ semantic elements (`header`, `nav`, `main`, `article`, `h1`) تصف معنى محتواها، أما العناصر غير الدلالية مثل `div` و `span` فلا تقول شيئًا عنه. الدلالة تحسن الـ SEO والتنقل بقارئات الشاشة ووضوح الكود."
      },
-     "updated": "2026-11-29",
-     "reviewed": "2026-11-29"
+     "updated": "2026-12-06",
+     "reviewed": "2026-12-06"
     },
     {
      "id": "what-are-data-attributes-and-when-do-you-use-them",
@@ -271,6 +271,32 @@
      },
      "updated": "2026-11-30",
      "reviewed": "2026-11-30"
+    },
+    {
+     "id": "what-are-the-data-types-in-javascript",
+     "q": {
+      "en": "What are the data types in JavaScript?",
+      "ar": "ما هي أنواع البيانات (Data Types) في JavaScript؟"
+     },
+     "a": {
+      "en": "JavaScript has seven primitive types (`string`, `number`, `bigint`, `boolean`, `undefined`, `null`, `symbol`), which are immutable, and one non-primitive type, `Object`, which includes arrays and functions. Note that `typeof null` returns `\"object\"`, so check for `null` with `=== null`.",
+      "ar": "في JavaScript سبعة أنواع Primitive غير قابلة للتغيير (`string`, `number`, `bigint`, `boolean`, `undefined`, `null`, `symbol`)، ونوع واحد غير Primitive هو `Object` ويشمل المصفوفات والدوال. لاحظ أن `typeof null` تعيد `\"object\"`، لذا افحص الـ `null` باستخدام `=== null`."
+     },
+     "updated": "2026-12-06",
+     "reviewed": "2026-12-06"
+    },
+    {
+     "id": "localstorage-vs-sessionstorage",
+     "q": {
+      "en": "`localStorage` vs `sessionStorage`?",
+      "ar": "الفرق بين `localStorage` و `sessionStorage`؟"
+     },
+     "a": {
+      "en": "Both store string key/value pairs per origin through a synchronous API. `localStorage` persists after the browser is closed and is shared by all tabs of the origin, while `sessionStorage` is also scoped to one tab and is cleared when that tab closes.",
+      "ar": "كلاهما يخزن أزواج key/value نصية لكل origin عبر API متزامن. الـ `localStorage` يبقى بعد إغلاق المتصفح ويتشاركه كل تبويبات الـ origin، بينما الـ `sessionStorage` مقيد أيضًا بتبويب واحد ويُمسح عند إغلاق ذلك التبويب."
+     },
+     "updated": "2026-12-06",
+     "reviewed": "2026-12-06"
     }
    ]
   },
@@ -756,6 +782,19 @@
      "reviewed": "2026-11-30"
     },
     {
+     "id": "what-is-purecomponent-in-react",
+     "q": {
+      "en": "What is `PureComponent` in React?",
+      "ar": "ما هو الـ `PureComponent` في React؟"
+     },
+     "a": {
+      "en": "`PureComponent` is a base class for class components that skips re-rendering when props and state are shallowly equal, like a built-in `shouldComponentUpdate`. Class components are not recommended for new code, so function components use `memo` instead; both still re-render when a context they use changes.",
+      "ar": "الـ `PureComponent` هو class أساسي للـ class components يتخطى إعادة الـ render عندما تكون الـ props والـ state متساوية بمقارنة سطحية (shallow)، مثل `shouldComponentUpdate` جاهز. لا يُنصح بالـ class components في الكود الجديد، لذا تستخدم الـ function components الـ `memo` بدلًا منه، وكلاهما يعيد الـ render إذا تغير context يستخدمه."
+     },
+     "updated": "2026-12-06",
+     "reviewed": "2026-12-06"
+    },
+    {
      "id": "controlled-vs-uncontrolled-components",
      "q": {
       "en": "Controlled vs uncontrolled components?",
@@ -767,6 +806,19 @@
      },
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
+    },
+    {
+     "id": "usestate-vs-useref-in-react-when-do-you-use-each",
+     "q": {
+      "en": "`useState` vs `useRef` in React: when do you use each?",
+      "ar": "الفرق بين `useState` و `useRef` في React ومتى تستخدم كلًا منهما؟"
+     },
+     "a": {
+      "en": "Both keep a value between renders, but updating state with its `set` function triggers a re-render, while changing `ref.current` does not. Use `useState` for values shown on screen and `useRef` for values not needed for rendering, such as timer ids or DOM nodes (`inputRef.current.focus()`), and avoid reading `ref.current` during render.",
+      "ar": "كلاهما يحتفظ بقيمة بين الـ renders، لكن تحديث الـ state عبر دالة `set` يسبب إعادة render، بينما تغيير `ref.current` لا يسبب ذلك. استخدم `useState` للقيم التي تظهر على الشاشة و `useRef` للقيم التي لا يحتاجها الـ render مثل معرّفات الـ timers أو عناصر الـ DOM (`inputRef.current.focus()`)، وتجنب قراءة `ref.current` أثناء الـ render."
+     },
+     "updated": "2026-12-06",
+     "reviewed": "2026-12-06"
     },
     {
      "id": "context-vs-redux-zustand",
@@ -793,6 +845,19 @@
      },
      "updated": "2026-11-30",
      "reviewed": "2026-11-30"
+    },
+    {
+     "id": "what-are-fragments-in-react-and-why-use-them",
+     "q": {
+      "en": "What are Fragments in React and why use them?",
+      "ar": "ما هي الـ Fragments في React ولماذا تُستخدم؟"
+     },
+     "a": {
+      "en": "A Fragment (`<>...</>` or `<Fragment>`) groups several elements without adding a wrapper DOM node, so layout and styles are unaffected. Use the explicit `<Fragment>` form when a `key` is needed, for example when rendering a list.",
+      "ar": "الـ Fragment (`<>...</>` أو `<Fragment>`) يجمع عدة عناصر دون إضافة عنصر DOM مغلِّف، فلا يتأثر الـ layout ولا الـ styles. استخدم الصيغة الصريحة `<Fragment>` عندما تحتاج `key`، مثلًا عند عرض قائمة."
+     },
+     "updated": "2026-12-06",
+     "reviewed": "2026-12-06"
     },
     {
      "id": "how-does-the-useeffect-dependency-array-work",
