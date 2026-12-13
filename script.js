@@ -8,6 +8,21 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const fmt = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 const strip = (s) => s.replace(/`/g, "");
 const both = (o) => `<span class="en">${fmt(o.en)}</span><span class="ar">${fmt(o.ar)}</span>`;
+const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+const docLink = (it) => it.doc
+  ? `<a class="doc" href="${esc(it.doc)}" target="_blank" rel="noopener noreferrer" title="${esc(host(it.doc))}">` +
+    `<svg class="ic-doc" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>` +
+    `<span class="en">Docs</span><span class="ar">التوثيق</span></a>`
+  : "";
+const PLAY_KEY = "fe-playground";
+const PLAYGROUND = "javascript-playground.html";
+const yt = (section, q) =>
+  "https://www.youtube.com/results?search_query=" + encodeURIComponent(section + " " + strip(q));
+const codeLink = (it) => it.codeSnippet
+  ? `<a class="code" href="${PLAYGROUND}" target="_blank" rel="noopener noreferrer" title="Try in Code Editor / جرّب في محرر الكود">` +
+    `<svg class="ic-code" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>` +
+    `<span class="en">Try in Code Editor</span><span class="ar">جرّب في محرر الكود</span></a>`
+  : "";
 const itemsById = new Map();
 
 /* ---------- saved progress ---------- */
@@ -161,6 +176,8 @@ function render(data) {
           <div class="a">${both(it.a)}
             <div class="tools">
               <button type="button" class="tr"><span class="en">عربي</span><span class="ar">English</span></button>
+              ${docLink(it)}
+              ${codeLink(it)}
               <a class="yt" target="_blank" rel="noopener"><span class="en">▶ Watch on YouTube</span><span class="ar">▶ شاهد على يوتيوب</span></a>
             </div>
             ${metaRow(it)}
@@ -184,6 +201,25 @@ $("#list").addEventListener("change", (e) => {
   refresh();
 });
 $("#list").addEventListener("click", (e) => {
+  const code = e.target.closest("a.code");
+  if (code) {
+    const q = code.closest(".q");
+    const rec = q && itemsById.get(q.dataset.id);
+    if (rec) {
+      try {
+        localStorage.setItem(PLAY_KEY, JSON.stringify({
+          id: rec.item.id,
+          section: rec.section,
+          question: rec.item.q.en,
+          snippet: rec.item.codeSnippet || "",
+          doc: rec.item.doc || "",
+          yt: yt(rec.section, rec.item.q.en)
+        }));
+      } catch (err) {}
+      code.href = PLAYGROUND + "?q=" + encodeURIComponent(rec.item.id);
+    }
+    return;
+  }
   const tr = e.target.closest(".tr");
   if (tr) {
     const d = tr.closest("details");

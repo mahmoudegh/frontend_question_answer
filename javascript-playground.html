@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaScript Playground</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23f7df1e'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='31' font-weight='bold' fill='%230b1020'%3EJS%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/selection/active-line.min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2b;--head:#19263d;--line:#2b3952;--text:#e8eef8;--muted:#9aa9bf;--blue:#829fff}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{padding:22px clamp(16px,3vw,38px);background:#0e1729;border-bottom:1px solid var(--line);flex:0 0 auto}h1{margin:0 0 4px;font-size:28px}header p{margin:0;color:var(--muted)}
+main{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;max-width:1500px;margin:auto;padding:18px clamp(12px,2.5vw,30px) 30px}
+.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-bottom:13px;flex:0 0 auto}
+button{font:inherit;color:var(--text);background:#1b2942;border:1px solid var(--line);border-radius:8px;padding:9px 13px}button{cursor:pointer}button:hover{filter:brightness(1.15)}.primary{background:var(--blue);color:#081126;border-color:transparent;font-weight:700}.danger{color:#ffb2b2}.tip{margin-left:auto;color:var(--muted);font-size:12px}
+.context{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px;padding:11px 14px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:9px;background:#0f1a2e;flex:0 0 auto}
+.context[hidden]{display:none}.ctx-main{display:flex;flex-direction:column;gap:2px;min-width:0}.ctx-eyebrow{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.ctx-question{font-weight:650;overflow-wrap:anywhere}.ctx-links{display:flex;gap:8px;flex-wrap:wrap}.ctx-links a{color:var(--blue);background:#152238;border:1px solid var(--line);border-radius:7px;padding:6px 11px;font-weight:650;text-decoration:none}.ctx-links a:hover{background:#1b2b45}.ctx-links a[hidden]{display:none}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:13px;flex:1;min-height:0}.panel{min-width:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--panel)}
+.editor-panel{display:flex;flex-direction:column}.editor-panel .CodeMirror{flex:1;min-height:0;height:auto}
+.head{padding:10px 13px;background:var(--head);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-weight:650}.head small{color:var(--muted);font-weight:400}
+.CodeMirror{font:14px/1.65 ui-monospace,Consolas,monospace}.CodeMirror-gutters{background:#111a2a;border-right:1px solid var(--line)}.CodeMirror-linenumber{color:#64748b}.CodeMirror-activeline-background{background:#829fff12}
+.right{display:flex;flex-direction:column;min-height:0;overflow:hidden}.section{flex:0 0 auto;min-height:0;display:flex;flex-direction:column}
+.section-head{cursor:pointer;user-select:none}.section-head:hover{background:#1d2b44}.head-right{display:flex;align-items:center;gap:8px}
+.chev{display:inline-block;color:var(--muted);font-size:11px;line-height:1;transition:transform .15s}.collapsed .chev{transform:rotate(-90deg)}
+.preview-body{position:relative;flex:1;min-height:0;background:white}.preview-body iframe{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;background:white}
+.collapsed .preview-body,.collapsed .console,.collapsed .prompt{visibility:hidden}
+.splitter{flex:0 0 9px;cursor:row-resize;display:flex;align-items:center;justify-content:center;touch-action:none}.splitter::before{content:"";width:44px;height:3px;border-radius:3px;background:#33425c;transition:background .15s}.splitter:hover::before,.splitter.dragging::before{background:var(--blue)}
+body.resizing{cursor:row-resize;user-select:none}
+.console-panel{display:flex;flex-direction:column}
+.console{flex:1;min-height:0;overflow:auto;padding:9px 12px;background:#080e19;font:13px/1.6 ui-monospace,Consolas,monospace}.entry{padding:3px 0;border-bottom:1px solid #ffffff10;white-space:pre-wrap;overflow-wrap:anywhere}.result{color:#75e0ad}.result.undefined{color:#71809a}.error{color:#ff8585}.warn{color:#f5d36d}.info{color:#a9bbd5}
+.prompt{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;background:#0a1220;border-top:1px solid var(--line)}.prompt span{color:var(--blue);font:700 15px/1.6 ui-monospace,Consolas,monospace;user-select:none}
+.prompt textarea{flex:1;height:22px;max-height:96px;padding:0;border:0;outline:0;resize:none;overflow:auto;background:transparent;color:var(--text);font:13px/1.6 ui-monospace,Consolas,monospace}.prompt textarea::placeholder{color:#5f708a}
+@media(max-width:900px){html,body{height:auto}body{display:block;overflow:auto}main{flex:none}.grid{flex:none;grid-template-columns:1fr}.editor-panel .CodeMirror{flex:none;height:340px}.right{height:563px}.tip{width:100%;margin:0}}
+</style></head>
+<body>
+<header><h1>JavaScript Playground</h1><p>Persistent JavaScript console with syntax highlighting, browser preview and output.</p></header>
+<main>
+<div class="context" id="context" hidden>
+<div class="ctx-main"><span class="ctx-eyebrow">Loaded from the interview questions</span><span class="ctx-question" id="ctx-question"></span></div>
+<div class="ctx-links"><a id="ctx-doc" target="_blank" rel="noopener noreferrer" hidden>Documentation</a><a id="ctx-yt" target="_blank" rel="noopener noreferrer" hidden>Watch on YouTube</a></div>
+</div>
+<div class="toolbar">
+<button class="primary" id="run">▶ Run · Ctrl + Enter</button><button id="clear">Clear console</button><button class="danger" id="restart">Restart JS</button>
+<span class="tip">Select code to run only the selection.</span>
+</div>
+<section class="grid">
+<div class="panel editor-panel"><div class="head"><span>JavaScript editor</span><small>CodeMirror · syntax highlighting</small></div><textarea id="source">function outside() {
+  let count = 0;
+  return () => ++count;
+}
+
+const add = outside();
+add();
+add();
+add();</textarea></div>
+<div class="right" id="right">
+<div class="panel section preview-panel" id="preview-section">
+<div class="head section-head" id="preview-toggle" role="button" tabindex="0" aria-expanded="true" title="Expand or collapse the preview"><span>Browser preview</span><span class="head-right"><small>DOM output</small><span class="chev" aria-hidden="true">▾</span></span></div>
+<div class="preview-body"><iframe id="preview" sandbox="allow-scripts allow-same-origin"></iframe></div>
+</div>
+<div class="splitter" id="splitter" role="separator" aria-orientation="horizontal" title="Drag to resize"></div>
+<div class="panel section console-panel" id="console-section">
+<div class="head section-head" id="console-toggle" role="button" tabindex="0" aria-expanded="true" title="Expand or collapse the console"><span>Console</span><span class="head-right"><small>Every expression result is shown automatically</small><span class="chev" aria-hidden="true">▾</span></span></div>
+<div class="console" id="console"><div class="entry info">Ready. Press Run or type below.</div></div>
+<div class="prompt"><span>›</span><textarea id="console-input" rows="1" spellcheck="false" autocomplete="off" placeholder="Type JavaScript and press Enter"></textarea></div>
+</div>
+</div></section>
+</main>
+<script>
+(() => {
+const PREVIEW_PLACEHOLDER="Preview ready. Use document.body or document.querySelector().";
+const STORAGE_KEY="fe-playground";
+const questionId=new URLSearchParams(location.search).get("q")||"";
+const output=document.getElementById("console"), frame=document.getElementById("preview"), input=document.getElementById("console-input");
+const right=document.getElementById("right"), previewSection=document.getElementById("preview-section"), consoleSection=document.getElementById("console-section"), previewToggle=document.getElementById("preview-toggle"), consoleToggle=document.getElementById("console-toggle"), splitter=document.getElementById("splitter");
+let editor, runNo=0, frameReady=Promise.resolve();
+let split=0.5, lastSplit=0.5, dragState=null, current=null, refTimer=0;
+let parserReady;
+const inputHistory=[];let historyIndex=0, draft="";
+
+function formatInput(code){
+ const lines=code.split("\n");
+ return lines.slice(0,4).join("\n")+(lines.length>4?"\n…":"");
+}
+function show(type,value){
+ const row=document.createElement("div");row.className="entry "+type;
+ let formatted;
+ if(typeof value==="string")formatted=value;
+ else if(value===undefined)formatted="undefined";
+ else if(value===null)formatted="null";
+ else if(typeof value==="function")formatted=value.toString();
+ else if(typeof value==="symbol"||typeof value==="bigint")formatted=String(value);
+ else {try{formatted=JSON.stringify(value,null,2)??String(value)}catch{formatted=String(value)}}
+ row.textContent=(type==="result"?"↳ ":type.toUpperCase()+"  ")+formatted;
+ if(type==="result"&&formatted==="undefined")row.classList.add("undefined");
+ output.appendChild(row);output.scrollTop=output.scrollHeight;
+}
+function clear(){output.replaceChildren()}
+function newFrame(){
+ frameReady=new Promise(resolve=>frame.addEventListener("load",resolve,{once:true}));
+ frame.srcdoc=`<!doctype html><html><head><meta charset="utf-8"><style>body{font:16px/1.5 system-ui;padding:16px;color:#172033}button{padding:7px 12px;cursor:pointer}</style></head><body><div id="app">${PREVIEW_PLACEHOLDER}</div>
+<script>
+(()=>{
+ const format=(value,pretty)=>{
+  try{
+   if(value===undefined)return "undefined";
+   if(value===null)return "null";
+   if(typeof value==="string"){
+    if(!pretty||value.length<=120)return value;
+    const collapsed=value.replace(/\\s+/g," ").trim();
+    return collapsed.length>240?collapsed.slice(0,240)+"…":collapsed;
+   }
+   if(typeof value==="function")return value.toString();
+   if(typeof value==="symbol"||typeof value==="bigint")return String(value);
+   if(value instanceof Error)return value.name+": "+value.message;
+   if(value instanceof Promise)return "Promise {<pending>}";
+   if(typeof Element!=="undefined"&&value instanceof Element)return value.outerHTML;
+   if(typeof value==="object"){
+    if(typeof value.nodeType==="number"&&value.nodeName)return String(value);
+    const seen=new WeakSet();
+    const json=JSON.stringify(value,(key,val)=>{
+     if(typeof val==="object"&&val!==null){if(seen.has(val))return "[Circular]";seen.add(val)}
+     if(typeof val==="function")return "[Function: "+(val.name||"anonymous")+"]";
+     if(typeof val==="bigint")return val.toString()+"n";
+     return val;
+    },pretty?2:0);
+    return json??String(value);
+   }
+   return String(value);
+  }catch(error){try{return String(value)}catch{return "[unprintable]"}}
+ };
+ const send=(kind,args)=>parent.postMessage({playground:true,kind,args:args.map(arg=>format(arg,kind==="result"))},"*");
+ let clearArmed=false;
+ window.__playgroundEcho__=value=>{
+  if(clearArmed&&value===undefined){clearArmed=false;return value}
+  clearArmed=false;
+  if(value instanceof Promise){
+   send("result",[value]);
+   value.then(resolved=>send("result",["Promise resolved: "+format(resolved,true)]),rejected=>send("error",["Promise rejected: "+format(rejected)]));
+   return value;
+  }
+  send("result",[value]);return value;
+ };
+ ["log","info","debug","warn","error"].forEach(kind=>{const original=console[kind].bind(console);console[kind]=(...args)=>{original(...args);send(kind,args)}});
+ const originalClear=console.clear.bind(console);
+ console.clear=()=>{originalClear();clearArmed=true;parent.postMessage({playground:true,kind:"clear",args:[]},"*")};
+ addEventListener("error",event=>{
+  const message=event.message.replace(/Failed to execute '[^']*' on '[^']*': /,"");
+  const hint=/has already been declared/.test(message)?" Use Restart JS or a new name.":"";
+  send("error",[message+" (line "+event.lineno+")"+hint]);
+ });
+ addEventListener("unhandledrejection",event=>send("error",["Unhandled rejection: "+format(event.reason)]));
+})();
+<\/script><\/body><\/html>`;
+}
+function instrument(code){
+ const ast=window.acorn.parse(code,{ecmaVersion:"latest",sourceType:"script"});
+ const inserts=[];let directives=true;
+ for(const node of ast.body){
+  const isDirective=node.type==="ExpressionStatement"&&node.expression.type==="Literal"&&typeof node.expression.value==="string";
+  if(directives&&isDirective)continue;
+  directives=false;
+  if(node.type==="ExpressionStatement"){
+   inserts.push([node.expression.start,"__playgroundEcho__("]);
+   inserts.push([node.expression.end,")"]);
+  }
+ }
+ inserts.sort((a,b)=>b[0]-a[0]);
+ let result=code;
+ for(const [position,text] of inserts)result=result.slice(0,position)+text+result.slice(position);
+ return result;
+}
+function hasVisualOutput(){
+ try{
+  const doc=frame.contentWindow.document;
+  if(!doc)return true;
+  const added=[...doc.body.children].filter(el=>el.id!=="app"&&el.tagName!=="SCRIPT");
+  if(added.length)return true;
+  const app=doc.getElementById("app");
+  if(!app)return true;
+  return app.children.length>0||app.textContent.trim()!==PREVIEW_PLACEHOLDER;
+ }catch(error){return true}
+}
+function renderReferences(){
+ if(!current)return false;
+ const links=[];
+ if(current.doc)links.push(["Documentation",current.doc]);
+ if(current.yt)links.push(["Watch on YouTube",current.yt]);
+ if(!links.length)return false;
+ let doc;
+ try{doc=frame.contentWindow.document}catch(error){return false}
+ const wrap=doc.createElement("div");
+ wrap.setAttribute("style","font:13px/1.5 system-ui,sans-serif;padding:18px;color:#172033");
+ const title=doc.createElement("h2");
+ title.textContent="No visual output";
+ title.setAttribute("style","margin:0 0 4px;font-size:16px");
+ const note=doc.createElement("p");
+ note.textContent="This snippet only writes to the console. Read more about the topic:";
+ note.setAttribute("style","margin:0 0 12px;color:#475569");
+ wrap.append(title,note);
+ for(const [label,href] of links){
+  const link=doc.createElement("a");
+  link.href=href;link.target="_blank";link.rel="noopener noreferrer";link.textContent=label;
+  link.setAttribute("style","display:inline-block;margin:0 8px 8px 0;padding:7px 12px;border-radius:8px;background:#1d4ed8;color:#fff;font-weight:650;text-decoration:none");
+  wrap.append(link);
+ }
+ doc.body.replaceChildren(wrap);
+ return true;
+}
+function checkReferences(){
+ clearTimeout(refTimer);
+ if(!current)return;
+ refTimer=setTimeout(()=>{if(!hasVisualOutput())renderReferences()},450);
+}
+async function execute(code){
+ if(!window.acorn&&parserReady)await parserReady;
+ if(!window.acorn){show("error","JavaScript parser is still loading or could not load. Check internet and reload.");return}
+ if(!code.trim())return;
+ show("info","> "+formatInput(code));
+ await frameReady;
+ let instrumented;
+ try{instrumented=instrument(code)}catch(error){show("error",error.name+": "+error.message);return}
+ try{
+  const win=frame.contentWindow;
+  const script=win.document.createElement("script");
+  script.textContent=instrumented+"\n//# sourceURL=playground-run-"+(++runNo)+".js";
+  win.document.body.appendChild(script);
+  script.remove();
+ }catch(error){show("error",error.name+": "+error.message)}
+ checkReferences();
+}
+function run(){execute(editor.getSelection()||editor.getValue())}
+function restart(){newFrame();show("info","Environment restarted: variables and timers from the old preview are gone.")}
+function youtube(section,question){
+ return "https://www.youtube.com/results?search_query="+encodeURIComponent(section+" "+question.replace(/`/g,""));
+}
+function readStored(){
+ if(!questionId)return null;
+ try{
+  const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+  if(stored&&stored.id===questionId)return stored;
+ }catch(error){}
+ return null;
+}
+async function loadQuestion(){
+ if(!questionId)return;
+ let context=readStored();
+ if(!context){
+  try{
+   const response=await fetch("data.json");
+   if(response.ok){
+    const data=await response.json();
+    for(const section of data.sections||[]){
+     for(const item of section.items||[]){
+      if(item.id!==questionId)continue;
+      const sectionTitle=section.title&&section.title.en||"";
+      const question=item.q&&item.q.en||"";
+      context={id:item.id,section:sectionTitle,question,snippet:item.codeSnippet||"",doc:item.doc||"",yt:youtube(sectionTitle,question)};
+     }
+    }
+   }
+  }catch(error){}
+ }
+ if(!context)return;
+ current=context;
+ if(context.snippet)editor.setValue(context.snippet);
+ if(context.question)document.title=context.question+" · JavaScript Playground";
+ document.getElementById("ctx-question").textContent=context.question||context.id;
+ const docLink=document.getElementById("ctx-doc"), ytLink=document.getElementById("ctx-yt");
+ if(context.doc){docLink.href=context.doc;docLink.hidden=false}
+ if(context.yt){ytLink.href=context.yt;ytLink.hidden=false}
+ document.getElementById("context").hidden=false;
+ execute(editor.getValue());
+}
+function panelBase(head){return head.getBoundingClientRect().height+2}
+function layout(){
+ const total=right.getBoundingClientRect().height;
+ const previewHead=panelBase(previewToggle), consoleHead=panelBase(consoleToggle), bar=splitter.getBoundingClientRect().height;
+ const available=Math.max(0,total-bar-previewHead-consoleHead);
+ split=Math.max(0,Math.min(1,split));
+ const previewBody=available*split;
+ previewSection.style.height=(previewHead+previewBody)+"px";
+ consoleSection.style.height=(consoleHead+available-previewBody)+"px";
+ const previewClosed=previewBody<1, consoleClosed=available-previewBody<1;
+ if(consoleClosed&&document.activeElement===input)input.blur();
+ previewSection.classList.toggle("collapsed",previewClosed);
+ consoleSection.classList.toggle("collapsed",consoleClosed);
+ previewToggle.setAttribute("aria-expanded",String(!previewClosed));
+ consoleToggle.setAttribute("aria-expanded",String(!consoleClosed));
+}
+function togglePreview(){
+ if(split>0.001){lastSplit=split;split=0}
+ else split=lastSplit||0.5;
+ if(split===0&&document.activeElement===input)input.blur();
+ layout();
+}
+function toggleConsole(){
+ if(split<0.999){lastSplit=split;split=1}
+ else split=lastSplit||0.5;
+ if(split===1&&document.activeElement===input)input.blur();
+ layout();
+}
+previewToggle.addEventListener("click",togglePreview);
+consoleToggle.addEventListener("click",toggleConsole);
+[previewToggle,consoleToggle].forEach(el=>el.addEventListener("keydown",event=>{
+ if(event.key==="Enter"||event.key===" "){event.preventDefault();el.click()}
+}));
+function startDrag(event){
+ event.preventDefault();
+ try{splitter.setPointerCapture(event.pointerId)}catch(error){}
+ splitter.classList.add("dragging");
+ document.body.classList.add("resizing");
+ const total=right.getBoundingClientRect().height;
+ const previewHead=panelBase(previewToggle), consoleHead=panelBase(consoleToggle), bar=splitter.getBoundingClientRect().height;
+ const available=Math.max(0,total-bar-previewHead-consoleHead);
+ dragState={startY:event.clientY,startBody:available*split,available};
+}
+function moveDrag(event){
+ if(!dragState)return;
+ const next=Math.max(0,Math.min(dragState.available,dragState.startBody+(event.clientY-dragState.startY)));
+ split=dragState.available?next/dragState.available:0;
+ layout();
+}
+function endDrag(){
+ dragState=null;
+ splitter.classList.remove("dragging");
+ document.body.classList.remove("resizing");
+}
+splitter.addEventListener("pointerdown",startDrag);
+splitter.addEventListener("pointermove",moveDrag);
+splitter.addEventListener("pointerup",endDrag);
+splitter.addEventListener("pointercancel",endDrag);
+splitter.addEventListener("lostpointercapture",endDrag);
+addEventListener("resize",layout);
+function resizeInput(){input.style.height="22px";input.style.height=Math.min(input.scrollHeight,96)+"px"}
+function submitInput(){
+ const code=input.value;
+ if(!code.trim())return;
+ if(inputHistory[inputHistory.length-1]!==code)inputHistory.push(code);
+ historyIndex=inputHistory.length;draft="";
+ input.value="";resizeInput();
+ execute(code);
+}
+input.addEventListener("input",resizeInput);
+input.addEventListener("keydown",event=>{
+ if(event.key==="Enter"&&!event.shiftKey&&!event.isComposing){event.preventDefault();submitInput();return}
+ if((event.key==="ArrowUp"||event.key==="ArrowDown")&&!event.shiftKey&&!input.value.includes("\n")){
+  if(event.key==="ArrowUp"&&historyIndex===inputHistory.length)draft=input.value;
+  if(event.key==="ArrowUp"&&historyIndex>0){event.preventDefault();historyIndex--;input.value=inputHistory[historyIndex]}
+  else if(event.key==="ArrowDown"&&historyIndex<inputHistory.length){event.preventDefault();historyIndex++;input.value=historyIndex===inputHistory.length?draft:inputHistory[historyIndex]}
+  if(event.defaultPrevented){resizeInput();const end=input.value.length;input.setSelectionRange(end,end)}
+ }
+});
+window.addEventListener("message",event=>{
+ if(event.source!==frame.contentWindow||!event.data?.playground)return;
+ const kind=event.data.kind;
+ if(kind==="clear"){clear();return}
+ show(kind==="result"?"result":kind==="error"?"error":kind==="warn"?"warn":"info",(event.data.args||[]).join(" "));
+});
+document.getElementById("run").onclick=run;document.getElementById("clear").onclick=clear;document.getElementById("restart").onclick=restart;
+document.addEventListener("keydown",e=>{
+ if(!((e.ctrlKey||e.metaKey)&&e.key==="Enter"))return;
+ e.preventDefault();
+ if(document.activeElement===input){submitInput();return}
+ if(e.target instanceof Element&&e.target.closest(".CodeMirror"))return;
+ run();
+});
+if(window.CodeMirror){
+ editor=CodeMirror.fromTextArea(document.getElementById("source"),{mode:"javascript",theme:"material-darker",lineNumbers:true,styleActiveLine:true,matchBrackets:true,autoCloseBrackets:true,indentUnit:2,tabSize:2,indentWithTabs:false,lineWrapping:false,extraKeys:{"Ctrl-Enter":run,"Cmd-Enter":run,"Tab":cm=>cm.execCommand("indentMore"),"Shift-Tab":cm=>cm.execCommand("indentLess")}});
+}else{show("warn","CodeMirror did not load. Reload with internet access for the highlighted editor.");editor={getValue:()=>document.getElementById("source").value,getSelection:()=>"",setValue:v=>document.getElementById("source").value=v,focus:()=>document.getElementById("source").focus()}}
+newFrame();
+layout();
+addEventListener("load",layout);
+parserReady=new Promise(resolve=>{
+ const parser=document.createElement("script");
+ parser.src="https://cdnjs.cloudflare.com/ajax/libs/acorn/8.15.0/acorn.min.js";
+ parser.onload=()=>{show("info","Parser ready.");resolve(true)};
+ parser.onerror=()=>{show("error","Could not load Acorn parser from CDN.");resolve(false)};
+ document.head.appendChild(parser);
+});
+loadQuestion();
+})();
+</script></body></html>

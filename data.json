@@ -17,6 +17,8 @@
       "en": "A plain `<script>` blocks parsing and runs immediately in source order. `async` downloads without blocking and runs as soon as it’s ready (order not guaranteed); `defer` runs after parsing finishes, in order.",
       "ar": "الـ `<script>` العادي يوقف تحليل الصفحة وينفذ فورًا بالترتيب. و `async` يحمّل دون حظر وينفذ فور جاهزيته (بدون ترتيب مضمون)، و `defer` ينفذ بعد انتهاء تحليل الصفحة وبالترتيب."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#async_and_defer",
+     "codeSnippet": "// A simulation of how async and defer change execution order.\nconst timeline = [];\n\ndocument.body.innerHTML = '<p id=\"status\">Parsing HTML…</p>';\ntimeline.push(\"parsing started\");\n\n// async: downloads in parallel and runs as soon as it is ready\nsetTimeout(() => {\n  timeline.push(\"async script ran\");\n  console.log(timeline.join(\" → \"));\n}, 80);\n\n// defer: runs after parsing, keeping document order\nsetTimeout(() => {\n  timeline.push(\"defer script ran after parsing\");\n  document.querySelector(\"#status\").textContent = timeline.join(\" → \");\n  console.log(timeline.join(\" → \"));\n}, 220);\n\nconsole.log(\"scripts requested, parsing continues\");",
      "updated": "2026-11-30",
      "reviewed": "2026-11-30"
     },
@@ -27,11 +29,13 @@
       "ar": "لماذا تهم الـ semantic elements؟"
      },
      "a": {
-      "en": "They describe meaning (`header`, `nav`, `main`, `article`), which improves SEO, screen-reader accessibility and code readability compared with generic `div`s.",
-      "ar": "لأنها تصف المعنى (`header`, `nav`, `main`, `article`) فتحسن الـ SEO وإمكانية الوصول لقارئات الشاشة ووضوح الكود مقارنة بالـ `div` العامة."
+      "en": "Semantic elements (`header`, `nav`, `main`, `article`, `h1`) describe the meaning of their content, while non-semantic ones like `div` and `span` say nothing about it. Semantics improves SEO, screen-reader navigation and code readability.",
+      "ar": "الـ semantic elements (`header`, `nav`, `main`, `article`, `h1`) تصف معنى محتواها، أما العناصر غير الدلالية مثل `div` و `span` فلا تقول شيئًا عنه. الدلالة تحسن الـ SEO والتنقل بقارئات الشاشة ووضوح الكود."
      },
-     "updated": "2026-11-29",
-     "reviewed": "2026-11-29"
+     "doc": "https://developer.mozilla.org/en-US/docs/Glossary/Semantics#semantics_in_html",
+     "codeSnippet": "document.body.innerHTML = `\n  <header><h2>Page title</h2></header>\n  <nav><a href=\"#main\">Skip to content</a></nav>\n  <main id=\"main\">\n    <article>\n      <h3>Article</h3>\n      <p>header, nav, main and article describe their content.</p>\n    </article>\n  </main>\n  <footer><small>footer</small></footer>`;\n\nconsole.log([...document.body.children].map((el) => el.tagName.toLowerCase()).join(\" > \"));",
+     "updated": "2026-12-06",
+     "reviewed": "2026-12-06"
     },
     {
      "id": "what-are-data-attributes-and-when-do-you-use-them",
@@ -43,6 +47,8 @@
       "en": "Any attribute whose name starts with `data-` stores extra info on a standard HTML element. Read it in JavaScript via `element.dataset`, and use it only for non-visible data, since assistive tech and crawlers may not see it.",
       "ar": "أي سمة يبدأ اسمها بـ `data-` تخزن معلومات إضافية على عنصر HTML قياسي. اقرأها في جافاسكريبت عبر `element.dataset`، واستخدمها للبيانات غير المرئية فقط، لأن تقنيات المساعدة ومقاربي البحث قد لا يروها."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/data-*#usage_notes",
+     "codeSnippet": "document.body.innerHTML = `\n  <button id=\"buy\" data-product=\"Keyboard\" data-price=\"49\">Buy</button>\n  <p id=\"out\"></p>`;\n\nconst button = document.querySelector(\"#buy\");\ndocument.querySelector(\"#out\").textContent =\n  button.dataset.product + \" costs $\" + button.dataset.price;\n\n// data-* is read and written through element.dataset\nbutton.dataset.price = \"59\";\nconsole.log(\"updated price:\", button.dataset.price, button.dataset);",
      "updated": "2026-11-30",
      "reviewed": "2026-11-30"
     },
@@ -56,6 +62,8 @@
       "en": "Use the right HTML element for each purpose, add text alternatives for images, ensure keyboard navigation works, and check color contrast. Semantic HTML and ARIA attributes help assistive technologies understand the page.",
       "ar": "استخدم عنصر HTML مناسبًا لكل غرض، وأضف بدائل نصية للصور، وتأكد من عمل التنقل عبر لوحة المفاتيح، وتحقق من تباين الألوان. تساعد الـ HTML الدلالية وسمات ARIA تقنيات المساعدة في فهم الصفحة."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML#html_and_accessibility",
+     "codeSnippet": "document.body.innerHTML = `\n  <label for=\"email\">Email</label>\n  <input id=\"email\" type=\"email\" aria-describedby=\"hint\" />\n  <p id=\"hint\">We never share your email.</p>\n  <button type=\"button\">Subscribe</button>`;\n\nconst input = document.querySelector(\"#email\");\nconsole.log({\n  label: document.querySelector(\"label\").htmlFor,\n  describedBy: input.getAttribute(\"aria-describedby\"),\n  tabbable: document.querySelectorAll(\"input, button\").length,\n});",
      "updated": "2026-11-30",
      "reviewed": "2026-11-30"
     }
@@ -78,6 +86,8 @@
       "en": "Flexbox is one-dimensional (a row or a column) and suits components and alignment. Grid is two-dimensional and suits page layouts.",
       "ar": "Flexbox أحادي البعد (صف أو عمود) ومناسب للمكونات والمحاذاة. Grid ثنائي البعد ومناسب لتخطيط الصفحة."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Relationship_with_other_layout_methods#grid_and_flexbox",
+     "codeSnippet": "document.body.innerHTML = `\n  <style>body{font-family:system-ui;padding:16px}</style>\n  <h3>Flexbox: one dimension</h3>\n  <div style=\"display:flex;gap:8px\">\n    <div style=\"flex:1;background:#dbeafe;padding:12px;text-align:center\">1</div>\n    <div style=\"flex:1;background:#bfdbfe;padding:12px;text-align:center\">2</div>\n  </div>\n  <h3>Grid: rows and columns</h3>\n  <div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:8px\">\n    ${[1, 2, 3, 4, 5, 6]\n      .map((n) => `<div style=\"background:#fde68a;padding:12px;text-align:center\">${n}</div>`)\n      .join(\"\")}\n  </div>`;\n\nconsole.log(\"Flexbox lays out one axis; Grid controls rows and columns together.\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -91,6 +101,8 @@
       "en": "Inline styles beat IDs, which beat classes/attributes/pseudo-classes, which beat elements. On a tie, the later rule in source order wins.",
       "ar": "الـ inline أقوى من الـ ID، ثم الـ class/attribute/pseudo-class، ثم الـ element. وعند التعادل تفوز القاعدة الأحدث ترتيبا في الكود."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity#how_is_specificity_calculated",
+     "codeSnippet": "document.body.innerHTML = `\n  <style>\n    p { color: #6b7280; }\n    .note { color: #2563eb; }\n    #intro { color: #dc2626; }\n  </style>\n  <p class=\"note\" id=\"intro\">Which colour wins?</p>`;\n\nconst color = getComputedStyle(document.querySelector(\"#intro\")).color;\nconsole.log(\"computed colour:\", color, \"— the ID selector beats the class and the element.\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -104,6 +116,8 @@
       "en": "Go mobile-first, use relative units, flexible Grid/Flex, media and container queries, and `clamp()` for fluid type and spacing.",
       "ar": "ابدأ بالموبايل أولا، استخدم وحدات نسبية وGrid/Flex مرنة، وmedia وcontainer queries، و `clamp()` للخطوط والمسافات المرنة."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design#responsive_layout_technologies",
+     "codeSnippet": "document.body.innerHTML = `\n  <style>body{font-family:system-ui;padding:16px}</style>\n  <div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px\">\n    ${[\"One\", \"Two\", \"Three\", \"Four\"]\n      .map((label) => `<div style=\"background:#c7d2fe;padding:24px;border-radius:8px;text-align:center\">${label}</div>`)\n      .join(\"\")}\n  </div>\n  <p>Narrow the preview: auto-fit + minmax reflows the cards.</p>`;\n\nconsole.log(\"Resize the Browser preview to see the layout change.\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -117,6 +131,8 @@
       "en": "By default (`content-box`), width and height cover only the content, and padding and border are added on top. `border-box` includes padding and border in the width and height, so the element stays the size you set.",
       "ar": "بشكل افتراضي (`content-box`)، العرض والارتفاع يغطيان المحتوى فقط، ويتم إضافة الحاشية والحد فوقهما. مع `border-box`، يشمل العرض والارتفاع الحاشية والحد، فيحتفظ العنصر بالحجم الذي حددته."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing#description",
+     "codeSnippet": "document.body.innerHTML = `\n  <style>body{font-family:system-ui;padding:16px;background:#f8fafc}</style>\n  <div id=\"content\" style=\"box-sizing:content-box;width:160px;padding:20px;border:6px solid #6366f1;background:#e0e7ff;margin-bottom:12px\">content-box</div>\n  <div id=\"border\" style=\"box-sizing:border-box;width:160px;padding:20px;border:6px solid #0ea5e9;background:#e0f2fe\">border-box</div>`;\n\nconst width = (id) => document.querySelector(id).offsetWidth;\nconsole.log(\"content-box total width:\", width(\"#content\"));\nconsole.log(\"border-box total width:\", width(\"#border\"));\nconsole.log(\"Both declare 160px: content-box adds padding and border on top.\");",
      "updated": "2026-11-30",
      "reviewed": "2026-11-30"
     },
@@ -130,6 +146,8 @@
       "en": "`relative` offsets an element from its normal spot while keeping its space. `absolute` removes it from the flow and positions it near a positioned ancestor. `fixed` positions it relative to the viewport. `sticky` behaves like `relative`, then sticks once it hits a threshold.",
       "ar": "`relative` ينزح العنصر عن موضعه الطبيعي ويبقي مساحته في الصفحة. `absolute` يزيل العنصر من التدفق ويضعه بالقرب من أقرب أب موضوع له. `fixed` يضعه بالنسبة إلى نافذة عرض المتصفح، ولا يتحرك عند التمرير. `sticky` يتصرف مثل `relative` حتى يصل إلى عتبة تمرير، ثم يلصق في مكانه."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position#types_of_positioning",
+     "codeSnippet": "document.body.innerHTML = `\n  <style>body{font-family:system-ui;margin:0}</style>\n  <div style=\"position:sticky;top:0;background:#0ea5e9;color:#fff;padding:10px\">position: sticky (top: 0)</div>\n  <div style=\"position:relative;height:160px;background:#f1f5f9;margin:16px\">\n    <div style=\"position:absolute;top:12px;left:12px;background:#6366f1;color:#fff;padding:8px\">position: absolute</div>\n  </div>\n  <div style=\"height:900px;padding:16px\">Scroll the preview: the sticky bar stays on top.</div>`;\n\nconsole.log(\"sticky sticks to the scroll container; absolute to its positioned ancestor.\");",
      "updated": "2026-11-30",
      "reviewed": "2026-11-30"
     }
@@ -152,6 +170,8 @@
       "en": "A function that remembers the variables of the scope where it was created, even after that scope has finished. Used for private state, factories and callbacks.",
       "ar": "دالة تتذكر متغيرات النطاق الذي أُنشئت فيه حتى بعد انتهائه. تُستخدم للحالة الخاصة والـ factories والـ callbacks."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures#closure",
+     "codeSnippet": "function createCounter() {\n  let count = 0;          // private state\n  return () => ++count;   // still has access after createCounter returns\n}\n\nconst next = createCounter();\nnext();\nnext();\nnext();",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -165,6 +185,8 @@
       "en": "JS runs on a single thread. The call stack runs sync code, then the loop drains microtasks (Promises) before taking the next macrotask (`setTimeout`, events).",
       "ar": "جافاسكريبت تعمل بخيط واحد. الـ call stack ينفذ الكود المتزامن، ثم يُفرغ الـ loop الـ microtasks (Promises) قبل أخذ الـ macrotask التالي (`setTimeout`، الأحداث)."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model#job_queue_and_event_loop",
+     "codeSnippet": "console.log(\"1. sync code\");\n\nsetTimeout(() => console.log(\"4. macrotask: setTimeout\"), 0);\nPromise.resolve().then(() => console.log(\"3. microtask: promise\"));\nqueueMicrotask(() => console.log(\"3b. microtask: queueMicrotask\"));\n\nconsole.log(\"2. sync code ends — microtasks run before the next macrotask\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -178,6 +200,8 @@
       "en": "`all` rejects as soon as one promise rejects. `allSettled` waits for all and returns each result’s status, never rejecting.",
       "ar": "`all` ترفض فور فشل أي promise. أما `allSettled` فتنتظر الجميع وترجع حالة كل نتيجة دون أن ترفض."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise#promise_concurrency",
+     "codeSnippet": "const ok = (value) => Promise.resolve(value);\nconst fail = () => Promise.reject(new Error(\"boom\"));\n\nPromise.allSettled([ok(\"a\"), fail(), ok(\"c\")]).then((results) =>\n  console.log(\"allSettled:\", results.map((result) => result.status))\n);\n\nPromise.all([ok(\"a\"), fail(), ok(\"c\")]).catch((error) =>\n  console.log(\"Promise.all rejects on the first error:\", error.message)\n);",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -191,6 +215,8 @@
       "en": "Debounce runs the function after the calls stop for N ms (search input). Throttle runs it at most once every N ms (scroll, resize).",
       "ar": "الـ Debounce ينفذ الدالة بعد توقف الاستدعاءات N ملي ثانية (البحث). والـ Throttle ينفذها مرة كل N ملي ثانية كحد أقصى (scroll, resize)."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Glossary/Debounce",
+     "codeSnippet": "const debounce = (fn, wait) => {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), wait);\n  };\n};\n\nconst throttle = (fn, wait) => {\n  let last = 0;\n  return (...args) => {\n    const now = Date.now();\n    if (now - last >= wait) {\n      last = now;\n      fn(...args);\n    }\n  };\n};\n\nconst onDebounce = debounce((n) => console.log(\"debounce:\", n), 300);\nconst onThrottle = throttle((n) => console.log(\"throttle:\", n), 300);\n\nlet tick = 0;\nconst id = setInterval(() => {\n  tick++;\n  onDebounce(tick);\n  onThrottle(tick);\n  if (tick === 8) clearInterval(id);\n}, 100);",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -204,6 +230,8 @@
       "en": "`var` is function-scoped and initialized as `undefined` when hoisted. `let` and `const` are also hoisted but block-scoped, and can’t be accessed before their declaration (temporal dead zone); `const` can’t be reassigned.",
       "ar": "`var` على مستوى الدالة وتُهيّأ بـ `undefined` عند الـ hoisting. أما `let` و `const` فيتم لهما hoisting أيضا لكن على مستوى الـ block ولا يمكن الوصول إليهما قبل التصريح (temporal dead zone)، و `const` لا يمكن إعادة إسنادها."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types#declaring_variables",
+     "codeSnippet": "console.log(\"hoisted var is\", hoisted);   // undefined, not an error\nvar hoisted = 1;\n\ntry {\n  console.log(blocked);                   // temporal dead zone\n} catch (error) {\n  console.log(\"let before initialisation:\", error.name);\n}\nlet blocked = 2;\n\nconst fixed = 3;\n// fixed = 4;                            // TypeError: assignment to constant\n\nconsole.log({ hoisted, blocked, fixed });",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -217,6 +245,8 @@
       "en": "Attach one listener to a parent and handle child events through bubbling using `event.target`. Saves memory and works for dynamic elements.",
       "ar": "وضع listener واحد على العنصر الأب والتعامل مع أحداث الأبناء عبر الـ bubbling باستخدام `event.target`. يوفر الذاكرة ويعمل مع العناصر الديناميكية."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling#event_delegation",
+     "codeSnippet": "document.body.innerHTML = `\n  <ul id=\"list\" style=\"font-family:system-ui\">\n    ${[\"One\", \"Two\", \"Three\"].map((label) => `<li><button>${label}</button></li>`).join(\"\")}\n  </ul>`;\n\n// One listener on the parent handles every current and future button.\ndocument.querySelector(\"#list\").addEventListener(\"click\", (event) => {\n  const button = event.target.closest(\"button\");\n  if (button) console.log(\"clicked:\", button.textContent);\n});",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -230,6 +260,8 @@
       "en": "It depends on how a function is called: the object before the dot, the new object with `new`, or an explicit one via `call`/`apply`/`bind`. A plain call gives `undefined` in strict mode (`globalThis` otherwise). Arrow functions inherit `this` from their surrounding scope.",
       "ar": "يعتمد على طريقة استدعاء الدالة: الكائن قبل النقطة، أو الكائن الجديد مع `new`، أو كائن محدد عبر `call`/`apply`/`bind`. والاستدعاء العادي يعطي `undefined` في الـ strict mode (و `globalThis` خارجه). الـ arrow functions ترث `this` من النطاق المحيط."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this#description",
+     "codeSnippet": "const user = {\n  name: \"Ada\",\n  regular() { return this.name; },   // this = the caller\n  arrow: () => this.name,            // arrow keeps the outer this\n};\n\nconsole.log(\"method:\", user.regular());\n\nconst detached = user.regular;\nconsole.log(\"detached, explicit this:\", detached.call({ name: \"Grace\" }));\n\nconsole.log(\"arrow ignores the caller:\", user.arrow());",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -243,6 +275,8 @@
       "en": "`async/await` is syntax over Promises that makes async code read like sync code, with errors handled by `try/catch`. Use `Promise.all` to run independent tasks in parallel.",
       "ar": "`async/await` صيغة فوق الـ Promises تجعل الكود غير المتزامن يُقرأ كالمتزامن، والأخطاء تُعالج بـ `try/catch`. استخدم `Promise.all` لتشغيل مهام مستقلة بالتوازي."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function#description",
+     "codeSnippet": "const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nwait(200).then(() => console.log(\"Promise chain finished\"));\n\n(async () => {\n  await wait(100);\n  console.log(\"async/await finished\");\n})();\n\nconsole.log(\"both are scheduled, neither blocks the main thread\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -256,6 +290,8 @@
       "en": "A shallow copy (`{...obj}`) copies only the top level, so nested objects are still shared. A deep copy duplicates everything, e.g. with `structuredClone(obj)`, which can’t clone functions.",
       "ar": "الـ Shallow copy (`{...obj}`) تنسخ المستوى الأول فقط وتبقى الكائنات المتداخلة مشتركة. أما الـ Deep copy فتنسخ كل شيء مثل `structuredClone(obj)`، لكنها لا تستطيع نسخ الدوال."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Glossary/Shallow_copy",
+     "codeSnippet": "const original = { name: \"Ada\", skills: [\"JS\"] };\n\nconst shallow = { ...original };\nconst deep = structuredClone(original);\n\nshallow.skills.push(\"CSS\");\n\nconsole.log(\"original after the shallow copy:\", original.skills);\nconsole.log(\"deep copy stays independent:\", deep.skills);\n\ndeep.skills.push(\"Rust\");\nconsole.log(\"original is still:\", original.skills);",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -269,8 +305,40 @@
       "en": "`==` (loose equality) converts operands to a common type before comparing, so `\"1\" == 1` is true. `===` (strict equality) compares without type conversion, so operands of different types are never equal.",
       "ar": "`==` (المساواة الضعيفة) تحول القيود إلى نوع مشترك قبل المقارنة، لذا `\"1\" == 1` صحيحة. و `===` (المساواة الصارمة) تقارن دون تحويل نوع، لذا القيود من أنواع مختلفة لا تساوي بعضها أبدًا."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Equality#description",
+     "codeSnippet": "console.log('1 == \"1\"', 1 == \"1\");\nconsole.log('1 === \"1\"', 1 === \"1\");\nconsole.log(\"null == undefined\", null == undefined);\nconsole.log(\"null === undefined\", null === undefined);\nconsole.log(\"NaN === NaN\", NaN === NaN);\nconsole.log(\"Object.is(NaN, NaN)\", Object.is(NaN, NaN));",
      "updated": "2026-11-30",
      "reviewed": "2026-11-30"
+    },
+    {
+     "id": "what-are-the-data-types-in-javascript",
+     "q": {
+      "en": "What are the data types in JavaScript?",
+      "ar": "ما هي أنواع البيانات (Data Types) في JavaScript؟"
+     },
+     "a": {
+      "en": "JavaScript has seven primitive types (`string`, `number`, `bigint`, `boolean`, `undefined`, `null`, `symbol`), which are immutable, and one non-primitive type, `Object`, which includes arrays and functions. Note that `typeof null` returns `\"object\"`, so check for `null` with `=== null`.",
+      "ar": "في JavaScript سبعة أنواع Primitive غير قابلة للتغيير (`string`, `number`, `bigint`, `boolean`, `undefined`, `null`, `symbol`)، ونوع واحد غير Primitive هو `Object` ويشمل المصفوفات والدوال. لاحظ أن `typeof null` تعيد `\"object\"`، لذا افحص الـ `null` باستخدام `=== null`."
+     },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Data_structures#primitive_values",
+     "codeSnippet": "const values = [\"text\", 42, 42n, true, undefined, null, Symbol(\"id\"), { a: 1 }, []];\n\nfor (const value of values) {\n  console.log(typeof value, \"→\", Object.prototype.toString.call(value));\n}",
+     "updated": "2026-12-06",
+     "reviewed": "2026-12-06"
+    },
+    {
+     "id": "localstorage-vs-sessionstorage",
+     "q": {
+      "en": "`localStorage` vs `sessionStorage`?",
+      "ar": "الفرق بين `localStorage` و `sessionStorage`؟"
+     },
+     "a": {
+      "en": "Both store string key/value pairs per origin through a synchronous API. `localStorage` persists after the browser is closed and is shared by all tabs of the origin, while `sessionStorage` is also scoped to one tab and is cleared when that tab closes.",
+      "ar": "كلاهما يخزن أزواج key/value نصية لكل origin عبر API متزامن. الـ `localStorage` يبقى بعد إغلاق المتصفح ويتشاركه كل تبويبات الـ origin، بينما الـ `sessionStorage` مقيد أيضًا بتبويب واحد ويُمسح عند إغلاق ذلك التبويب."
+     },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API#concepts_and_usage",
+     "codeSnippet": "try {\n  localStorage.setItem(\"demo\", \"stays after the tab closes\");\n  sessionStorage.setItem(\"demo\", \"only for this tab\");\n\n  console.log(\"localStorage:\", localStorage.getItem(\"demo\"));\n  console.log(\"sessionStorage:\", sessionStorage.getItem(\"demo\"));\n  console.log(\"Reload: sessionStorage survives a reload but not a new tab.\");\n} catch (error) {\n  console.log(\"Storage is blocked here:\", error.name, \"— serve the page over http://, not file://\");\n}",
+     "updated": "2026-12-06",
+     "reviewed": "2026-12-06"
     }
    ]
   },
@@ -291,6 +359,8 @@
       "en": "Encapsulation (hide internal state), Abstraction (expose only what’s needed), Inheritance (reuse behavior from a parent), Polymorphism (same interface, different behavior).",
       "ar": "التغليف Encapsulation (إخفاء الحالة الداخلية)، التجريد Abstraction (إظهار المطلوب فقط)، الوراثة Inheritance (إعادة استخدام سلوك الأب)، تعدد الأشكال Polymorphism (نفس الواجهة بسلوك مختلف)."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming#classes_and_instances",
+     "codeSnippet": "class Account {\n  #balance = 0;                                     // encapsulation\n\n  deposit(amount) { this.#balance += amount; }\n  get balance() { return this.#balance; }            // abstraction\n}\n\nclass Savings extends Account {                      // inheritance\n  deposit(amount) { super.deposit(amount * 1.1); }   // polymorphism\n}\n\nconst account = new Savings();\naccount.deposit(100);\nconsole.log(account.balance, account instanceof Account);",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -304,6 +374,8 @@
       "en": "ES6 `class` is mostly syntax over prototype-based inheritance: methods live on the `prototype`, and objects look up missing properties through the prototype chain.",
       "ar": "الـ `class` في ES6 هو في الأساس صياغة أبسط فوق الوراثة بالـ prototype: الدوال تعيش على الـ `prototype`، والكائنات تبحث عن الخصائص الناقصة عبر الـ prototype chain."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain#inheritance_with_the_prototype_chain",
+     "codeSnippet": "class User {\n  constructor(name) { this.name = name; }\n  greet() { return \"Hi, \" + this.name; }\n}\n\nconst user = new User(\"Ada\");\n\nconsole.log(\"own properties:\", Object.keys(user));\nconsole.log(\"greet lives on the prototype:\", Object.hasOwn(User.prototype, \"greet\"));\nconsole.log(Object.getPrototypeOf(user) === User.prototype);\nconsole.log(user.greet());",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -317,6 +389,8 @@
       "en": "Use private fields (`#balance`), getters/setters, or closures, so state can only change through the class’s public methods.",
       "ar": "باستخدام الـ private fields (`#balance`) والـ getters/setters أو الـ closures، فلا تتغير الحالة إلا عبر دوال الكلاس العامة."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements#description",
+     "codeSnippet": "class BankAccount {\n  #balance = 0;\n\n  constructor(owner) { this.owner = owner; }\n  deposit(amount) { this.#balance += amount; }\n  get balance() { return this.#balance; }\n}\n\nconst account = new BankAccount(\"Ada\");\naccount.deposit(150);\n\nconsole.log(account.balance);\nconsole.log(\"public keys:\", Object.keys(account));\n// account.#balance;   // SyntaxError: private field outside the class",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -330,6 +404,8 @@
       "en": "Inheritance models “is-a” and creates tight coupling. Composition models “has-a” by combining small objects/functions, which is more flexible. Prefer composition (Vue composables and React hooks follow it).",
       "ar": "الوراثة تعبر عن “is-a” وتسبب ارتباطا قويا. أما الـ Composition فتعبر عن “has-a” بدمج كائنات/دوال صغيرة وهي أكثر مرونة. فضّل الـ Composition (الـ composables في Vue والـ hooks في React تتبعها)."
      },
+     "doc": "https://refactoring.guru/replace-inheritance-with-delegation",
+     "codeSnippet": "const canLog = (state) => ({ log: () => console.log(\"log:\", state) });\nconst canSave = (state) => ({ save: () => console.log(\"saved:\", state) });\n\nconst report = Object.assign(\n  { name: \"Q4 report\" },\n  canLog(\"Q4 report\"),\n  canSave(\"Q4 report\")\n);\n\nreport.log();\nreport.save();\n\n// Composition mixes independent behaviours; inheritance would force one chain.",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -343,6 +419,8 @@
       "en": "Five design principles: Single responsibility, Open/closed, Liskov substitution, Interface segregation, Dependency inversion. They keep code maintainable and easy to test.",
       "ar": "خمسة مبادئ تصميم: Single responsibility، Open/closed، Liskov substitution، Interface segregation، Dependency inversion. تجعل الكود سهل الصيانة والاختبار."
      },
+     "doc": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles#common-design-principles",
+     "codeSnippet": "// SRP: one reason to change per function\nconst calculateTotal = (items) => items.reduce((sum, item) => sum + item.price, 0);\nconst formatTotal = (total) => \"$\" + total.toFixed(2);\n\n// DIP: receive the abstraction instead of creating it\nconst printInvoice = (items, format = formatTotal) =>\n  console.log(\"Total:\", format(calculateTotal(items)));\n\nprintInvoice([{ price: 12.5 }, { price: 7 }]);\n\n// OCP: pass another formatter instead of editing printInvoice\nprintInvoice([{ price: 12.5 }], (total) => total + \" EUR\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     }
@@ -365,6 +443,8 @@
       "en": "Reusable, proven solutions to common design problems. They give teams a shared vocabulary and make code easier to maintain, but forcing a pattern where it isn’t needed only adds complexity.",
       "ar": "حلول مجربة وقابلة لإعادة الاستخدام لمشكلات تصميم شائعة. توفر لغة مشتركة للفريق وتسهّل الصيانة، لكن فرض نمط في مكان لا يحتاجه يضيف تعقيدا بلا فائدة."
      },
+     "doc": "https://refactoring.guru/design-patterns",
+     "codeSnippet": "// A pattern is a named, reusable solution to a recurring problem.\nconst createLogger = (scope) => (message) => console.log(\"[\" + scope + \"] \" + message);\n\nconst api = createLogger(\"api\");\nconst ui = createLogger(\"ui\");\n\napi(\"GET /users\");\nui(\"clicked save\");\n\n// The call sites now share one vocabulary: a factory that builds loggers.",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -378,6 +458,8 @@
       "en": "Creational (object creation: Singleton, Factory, Builder), Structural (composing objects: Adapter, Decorator, Facade, Proxy) and Behavioral (communication between objects: Observer, Strategy, Command, Iterator).",
       "ar": "Creational (إنشاء الكائنات: Singleton, Factory, Builder)، وStructural (تركيب الكائنات: Adapter, Decorator, Facade, Proxy)، وBehavioral (التواصل بين الكائنات: Observer, Strategy, Command, Iterator)."
      },
+     "doc": "https://refactoring.guru/design-patterns/classification",
+     "codeSnippet": "// Creational: how objects are created\nconst createUser = (name) => ({ name });\n\n// Structural: how objects are composed\nconst withRole = (user) => ({ ...user, role: \"admin\" });\n\n// Behavioral: how objects talk to each other\nconst subject = {\n  observers: [],\n  subscribe(observer) { this.observers.push(observer); },\n  notify(value) { this.observers.forEach((observer) => observer(value)); },\n};\n\nsubject.subscribe((user) => console.log(\"saved:\", user));\nsubject.notify(withRole(createUser(\"Ada\")));",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -391,6 +473,8 @@
       "en": "It guarantees a single instance with a global access point, e.g. a config or store. Drawbacks: hidden global state, tight coupling and harder testing. In JavaScript, an ES module is evaluated once, so it already behaves like a singleton.",
       "ar": "يضمن وجود نسخة واحدة فقط مع نقطة وصول عامة، مثل الإعدادات أو الـ store. عيوبه: حالة عامة مخفية وارتباط قوي وصعوبة في الاختبار. في جافاسكريبت الـ ES module يُنفَّذ مرة واحدة فيعمل كـ singleton."
      },
+     "doc": "https://refactoring.guru/design-patterns/singleton#pros-cons",
+     "codeSnippet": "const getConfig = (() => {\n  let instance;\n  return () => (instance ??= { theme: \"dark\", locale: \"en\" });\n})();\n\nconst first = getConfig();\nconst second = getConfig();\n\nsecond.theme = \"light\";\nconsole.log(first === second, first.theme);\n\n// Drawback: hidden global state that is hard to reset between tests.",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -404,6 +488,8 @@
       "en": "A function or class that creates objects without exposing the creation logic, so callers depend on an interface instead of concrete classes, e.g. `createButton('primary')` returning the right variant.",
       "ar": "دالة أو كلاس تنشئ الكائنات دون كشف تفاصيل الإنشاء، فيعتمد المستدعي على واجهة وليس على كلاسات محددة، مثل `createButton('primary')` التي ترجع النسخة المناسبة."
      },
+     "doc": "https://refactoring.guru/design-patterns/factory-method#intent",
+     "codeSnippet": "const createButton = (type) => ({\n  type,\n  label: type === \"primary\" ? \"Save\" : \"Cancel\",\n  onClick: () => console.log(type, \"clicked\"),\n});\n\nconst primary = createButton(\"primary\");\nprimary.onClick();\n\nconsole.log(createButton(\"ghost\"));",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -417,6 +503,8 @@
       "en": "A subject keeps a list of observers and notifies them whenever its state changes. DOM events (`addEventListener`), `EventEmitter` and RxJS observables all follow this idea.",
       "ar": "كائن (subject) يحتفظ بقائمة من الـ observers ويُخطرهم عند تغير حالته. أحداث الـ DOM (`addEventListener`) و `EventEmitter` وRxJS كلها تعتمد على هذه الفكرة."
      },
+     "doc": "https://refactoring.guru/design-patterns/observer#intent",
+     "codeSnippet": "class Subject {\n  #observers = [];\n\n  subscribe(observer) {\n    this.#observers.push(observer);\n    return () => {\n      this.#observers = this.#observers.filter((item) => item !== observer);\n    };\n  }\n\n  notify(value) { this.#observers.forEach((observer) => observer(value)); }\n}\n\nconst subject = new Subject();\nconst unsubscribe = subject.subscribe((value) => console.log(\"A:\", value));\nsubject.subscribe((value) => console.log(\"B:\", value));\n\nsubject.notify(\"price changed\");\nunsubscribe();\nsubject.notify(\"price changed again\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -430,6 +518,8 @@
       "en": "In Observer, the subject knows its observers and calls them directly. In Pub/Sub, publishers and subscribers don’t know each other and communicate through a broker or event bus, so they are more decoupled.",
       "ar": "في الـ Observer يعرف الـ subject مراقِبيه ويستدعيهم مباشرة. أما في Pub/Sub فلا يعرف الناشر والمشترك بعضهما ويتواصلان عبر broker أو event bus، فالارتباط بينهما أضعف."
      },
+     "doc": "https://refactoring.guru/design-patterns/observer#intent",
+     "codeSnippet": "const bus = new Map();\n\nconst subscribe = (event, handler) => {\n  if (!bus.has(event)) bus.set(event, []);\n  bus.get(event).push(handler);\n};\n\nconst publish = (event, payload) =>\n  (bus.get(event) ?? []).forEach((handler) => handler(payload));\n\nsubscribe(\"order:paid\", (order) => console.log(\"mailer →\", order.id));\nsubscribe(\"order:paid\", (order) => console.log(\"warehouse →\", order.id));\n\npublish(\"order:paid\", { id: 42 });\n// The publisher never knows who listens: the bus is the broker of pub/sub.",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -443,6 +533,8 @@
       "en": "It defines interchangeable algorithms behind the same interface and picks one at runtime (e.g. different validation or sorting rules), replacing long `if/else` or `switch` chains.",
       "ar": "يعرّف خوارزميات قابلة للتبديل خلف نفس الواجهة ويختار واحدة وقت التشغيل (مثل قواعد validation أو sorting مختلفة)، بدل سلاسل `if/else` أو `switch` الطويلة."
      },
+     "doc": "https://refactoring.guru/design-patterns/strategy#intent",
+     "codeSnippet": "const strategies = {\n  full: (total) => total,\n  discount: (total) => total * 0.9,\n  free: () => 0,\n};\n\nconst checkout = (total, strategy) => strategies[strategy](total);\n\nconsole.log(checkout(100, \"full\"));\nconsole.log(checkout(100, \"discount\"));\nconsole.log(checkout(100, \"free\"));",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -456,6 +548,8 @@
       "en": "It adds behavior to an object or function by wrapping it, without modifying the original, e.g. a `withLogging(fn)` wrapper, higher-order functions or React higher-order components.",
       "ar": "يضيف سلوكا لكائن أو دالة بتغليفها دون تعديل الأصل، مثل `withLogging(fn)` أو الـ higher-order functions أو الـ higher-order components في React."
      },
+     "doc": "https://refactoring.guru/design-patterns/decorator#intent",
+     "codeSnippet": "const withLogging = (fn) => (...args) => {\n  console.log(\"→\", fn.name, args);\n  const result = fn(...args);\n  console.log(\"←\", result);\n  return result;\n};\n\nconst add = (a, b) => a + b;\nconst loggedAdd = withLogging(add);\n\nloggedAdd(2, 3);",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -469,6 +563,8 @@
       "en": "Adapter converts one interface into another (wrapping a third-party API). Facade offers a simpler interface over a complex subsystem. Proxy has the same interface as its target but controls access to it, as Vue 3 does with `Proxy` for reactivity.",
       "ar": "الـ Adapter يحوّل واجهة إلى أخرى (مثل تغليف API خارجي). الـ Facade يقدم واجهة أبسط فوق نظام معقد. الـ Proxy له نفس واجهة الهدف لكنه يتحكم في الوصول إليه، كما يفعل Vue 3 بـ `Proxy` في الـ reactivity."
      },
+     "doc": "https://refactoring.guru/design-patterns/adapter#intent",
+     "codeSnippet": "// Adapter: same data, different interface\nconst legacyUser = { get_user_name: (id) => \"user-\" + id };\nconst getUserName = (id) => legacyUser.get_user_name(id);\n\n// Facade: one simple entry point over several steps\nconst loadProfile = (id) => ({ id, name: getUserName(id), loadedAt: new Date().toISOString() });\n\n// Proxy: same interface, controlled access\nconst cache = new Map();\nconst cachedUsers = new Proxy(legacyUser, {\n  get(target, key) {\n    return (id) => {\n      if (!cache.has(id)) cache.set(id, target[key](id));\n      return cache.get(id) + \" (cached)\";\n    };\n  },\n});\n\nconsole.log(loadProfile(7));\nconsole.log(cachedUsers.get_user_name(7));",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -482,6 +578,8 @@
       "en": "It encapsulates private state and exposes only a public API. It was done with IIFEs and closures, and today ES modules (`import` / `export`) provide it natively.",
       "ar": "يغلّف الحالة الخاصة ويكشف واجهة عامة فقط. كان يُنفَّذ بالـ IIFE والـ closures، واليوم توفره الـ ES modules (`import` / `export`) بشكل مدمج."
      },
+     "doc": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures#emulating_private_methods_with_closures",
+     "codeSnippet": "const counter = (() => {\n  let count = 0;                    // private\n\n  return {\n    increment: () => ++count,\n    value: () => count,\n  };\n})();\n\ncounter.increment();\ncounter.increment();\n\nconsole.log(counter.value());\nconsole.log(\"count\" in counter);",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -495,6 +593,8 @@
       "en": "MVC splits Model, View and Controller. MVVM binds the View to a ViewModel, usually two-way (Vue was partly inspired by it). Flux/Redux enforces one-way data flow: action, reducer, store, view.",
       "ar": "الـ MVC يفصل بين Model وView وController. الـ MVVM يربط الـ View بـ ViewModel غالبا باتجاهين (واستلهم منه Vue جزئيا). أما Flux/Redux فيفرض تدفقا أحادي الاتجاه: action ثم reducer ثم store ثم view."
      },
+     "doc": "https://redux.js.org/understanding/thinking-in-redux/motivation",
+     "codeSnippet": "// Flux in one direction: action → reducer → store → view\nlet state = { count: 0 };\n\nconst reducer = (current, action) =>\n  action.type === \"increment\" ? { count: current.count + 1 } : current;\n\nconst render = (next) => console.log(\"view:\", next.count);\n\nconst dispatch = (action) => {\n  state = reducer(state, action);\n  render(state);\n};\n\ndispatch({ type: \"increment\" });\ndispatch({ type: \"increment\" });",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -508,6 +608,8 @@
       "en": "Passing an object’s dependencies in from outside instead of creating them inside, which reduces coupling and makes testing easy with mocks. Vue’s `provide`/`inject` is one form of it.",
       "ar": "تمرير اعتماديات الكائن من الخارج بدل إنشائها بداخله، مما يقلل الارتباط ويسهّل الاختبار بالـ mocks. الـ `provide`/`inject` في Vue شكل منه."
      },
+     "doc": "https://angular.dev/guide/di#how-does-dependency-injection-work-in-angular",
+     "codeSnippet": "class UserService {\n  constructor(logger) {      // the dependency comes from outside\n    this.logger = logger;\n  }\n\n  create(name) {\n    this.logger.log(\"created \" + name);\n    return { name };\n  }\n}\n\nconst consoleLogger = { log: (message) => console.log(\"[log]\", message) };\nconst silentLogger = { log: () => {} };\n\nnew UserService(consoleLogger).create(\"Ada\");\nnew UserService(silentLogger).create(\"Grace\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     }
@@ -530,6 +632,8 @@
       "en": "Both describe shapes. `interface` can be extended and merged (declaration merging); `type` also supports unions, intersections and primitives. Use `interface` for object contracts, `type` for unions.",
       "ar": "كلاهما يصف شكل البيانات. الـ `interface` تقبل الـ extend والدمج (declaration merging)، والـ `type` تدعم أيضا الـ unions والـ intersections. استخدم `interface` لعقود الكائنات و `type` للـ unions."
      },
+     "doc": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#differences-between-type-aliases-and-interfaces",
+     "codeSnippet": "// Reference — types are erased at runtime, so there is nothing to execute.\n\n// interface can be reopened and merged\n// interface User { id: number }\n// interface User { name: string }\n\n// a type alias cannot be reopened, but it can express unions\n// type UserId = number | string;\n// type Admin = User & { role: \"admin\" };\n\n// Both are checked by the compiler and disappear from the output:\nconst user = { id: 1, name: \"Ada\" };\nconsole.log(typeof user, user);",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -543,6 +647,8 @@
       "en": "Type parameters that make code reusable and type-safe, e.g. `function first<T>(arr: T[]): T | undefined`. The type is inferred from the arguments or given explicitly by the caller.",
       "ar": "معاملات للأنواع تجعل الكود قابلا لإعادة الاستخدام وآمنا نوعيا، مثل `function first<T>(arr: T[]): T | undefined`. يُستنتج النوع من المدخلات أو يحدده المستدعي صراحة."
      },
+     "doc": "https://www.typescriptlang.org/docs/handbook/2/generics.html#hello-world-of-generics",
+     "codeSnippet": "// Reference — generics exist only at compile time.\n\n// function first<T>(items: T[]): T | undefined {\n//   return items[0];\n// }\n\n// const a = first([1, 2, 3]);     // number | undefined\n// const b = first([\"x\", \"y\"]);    // string | undefined\n\n// The runtime code stays plain JavaScript:\nfunction first(items) {\n  return items[0];\n}\n\nconsole.log(first([1, 2, 3]), first([\"x\", \"y\"]));",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -556,6 +662,8 @@
       "en": "`any` turns off type checking. `unknown` accepts any value but forces you to narrow its type before use, so it’s the safe choice.",
       "ar": "`any` تلغي فحص الأنواع. أما `unknown` فتقبل أي قيمة لكن تجبرك على تضييق النوع قبل الاستخدام، فهي الخيار الآمن."
      },
+     "doc": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html#new-unknown-top-type",
+     "codeSnippet": "// Reference — any and unknown are compile-time types only.\n\n// let a: any = \"text\";\n// a.anything();        // compiles, crashes at runtime\n\n// let u: unknown = \"text\";\n// u.anything();        // compile error: narrow it first\n\n// unknown forces the runtime check you would write anyway:\nconst payload = JSON.parse('{\"name\":\"Ada\",\"role\":\"admin\"}');\n\nif (typeof payload === \"object\" && payload !== null && \"name\" in payload) {\n  console.log(\"narrowed:\", payload.name);\n}",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     }
@@ -578,6 +686,8 @@
       "en": "Options groups code by option type (`data`, `methods`). Composition groups it by feature, enabling reusable composables and better TypeScript support.",
       "ar": "الـ Options تجمع الكود حسب النوع (`data`, `methods`). أما الـ Composition فتجمعه حسب الميزة، مما يتيح composables قابلة لإعادة الاستخدام ودعما أفضل لـ TypeScript."
      },
+     "doc": "https://vuejs.org/guide/introduction.html#api-styles",
+     "codeSnippet": "// Reference — Vue components need the Vue runtime.\n\n// Options API\n// export default {\n//   data: () => ({ count: 0 }),\n//   methods: { increment() { this.count++; } },\n// };\n\n// Composition API\n// <script setup>\n// import { ref } from \"vue\";\n// const count = ref(0);\n// const increment = () => count.value++;\n// </script>\n\nconsole.log(\"Same component, two ways to group state and logic.\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -591,6 +701,8 @@
       "en": "`ref` wraps any value and is accessed via `.value` in script. `reactive` makes an object deeply reactive via Proxy, but loses reactivity if destructured.",
       "ar": "`ref` يغلّف أي قيمة ويُوصل إليها بـ `.value` في السكريبت. و `reactive` يجعل الكائن reactive بعمق عبر Proxy، لكن يفقد الـ reactivity عند الـ destructuring."
      },
+     "doc": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html#reactive",
+     "codeSnippet": "// Reference — Vue needs its own runtime.\n\n// import { ref, reactive } from \"vue\";\n// const count = ref(0);                // count.value\n// const state = reactive({ n: 0 });    // state.n\n\n// Vue 3 tracks both with a Proxy; the same idea in plain JavaScript:\nconst state = new Proxy({ n: 0 }, {\n  set(target, key, value) {\n    target[key] = value;\n    console.log(\"changed:\", key, \"=\", value);\n    return true;\n  },\n});\n\nstate.n = 1;\nstate.n = 2;",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -604,6 +716,8 @@
       "en": "`computed` derives a cached value from other state. `watch` runs side effects (API calls, storage) when something changes.",
       "ar": "`computed` تشتق قيمة مخزنة مؤقتا من حالة أخرى. و `watch` تنفذ side effects (طلبات API، تخزين) عند تغير شيء."
      },
+     "doc": "https://vuejs.org/guide/essentials/computed.html",
+     "codeSnippet": "// Reference — Vue needs its own runtime.\n\n// const double = computed(() => count.value * 2);              // derived, cached\n// watch(count, (next, previous) => console.log(previous, next)); // side effect\n\n// The same distinction in plain JavaScript:\nconst count = { value: 1 };\nconst derived = () => count.value * 2;\n\nconst previous = count.value;\ncount.value = 2;\n\nconsole.log(\"watcher saw:\", previous, \"→\", count.value);\nconsole.log(\"computed value:\", derived());",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -617,6 +731,8 @@
       "en": "`v-if` creates or destroys the element (costly toggling, cheap initial). `v-show` only toggles `display`, so it’s better for frequent toggles.",
       "ar": "`v-if` تنشئ العنصر أو تحذفه (تبديل مكلف وبداية أرخص). و `v-show` تبدل `display` فقط فهي أفضل للتبديل المتكرر."
      },
+     "doc": "https://vuejs.org/guide/essentials/conditional.html#v-if-vs-v-show",
+     "codeSnippet": "// Reference — Vue templates need the Vue compiler.\n\n// <p v-if=\"visible\">Removed from the DOM when false</p>\n// <p v-show=\"visible\">Only toggles display: none</p>\n\n// The DOM difference in plain JavaScript:\nconst p = document.createElement(\"p\");\np.textContent = \"v-show keeps the element, v-if removes it\";\np.style.display = \"none\";            // what v-show does\ndocument.body.appendChild(p);\n\nconsole.log(\"in the DOM:\", document.body.contains(p), \"display:\", p.style.display);",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -630,6 +746,8 @@
       "en": "Pinia is the official, lighter successor: no mutations, full TypeScript support, a simple Composition-style API and devtools support.",
       "ar": "Pinia هو البديل الرسمي الأخف: بدون mutations، ودعم كامل لـ TypeScript، وواجهة بسيطة بأسلوب Composition ودعم للـ devtools."
      },
+     "doc": "https://vuejs.org/guide/scaling-up/state-management.html#pinia",
+     "codeSnippet": "// Reference — Pinia and Vuex need a Vue app.\n\n// Pinia (recommended): one store per feature, defined with the Composition API\n// export const useCart = defineStore(\"cart\", () => {\n//   const items = ref([]);\n//   const total = computed(() => items.value.length);\n//   return { items, total };\n// });\n\n// Vuex (maintenance mode): one global store with mutations and actions\n// store.commit(\"cart/add\", item);\n\n// The shared-state idea in plain JavaScript:\nconst cart = { items: [], add(item) { this.items.push(item); } };\ncart.add(\"keyboard\");\nconsole.log(cart.items);",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -643,6 +761,8 @@
       "en": "A function that uses Composition API features (`ref`, `computed`, `watch`) to encapsulate reusable stateful logic, e.g. `useFetch` or `useMouse`.",
       "ar": "دالة تستخدم ميزات الـ Composition API (`ref`, `computed`, `watch`) لتغليف منطق له حالة وقابل لإعادة الاستخدام مثل `useFetch` أو `useMouse`."
      },
+     "doc": "https://vuejs.org/guide/reusability/composables.html#what-is-a-composable",
+     "codeSnippet": "// Reference — a composable is a function that uses Vue reactivity.\n\n// export function useMouse() {\n//   const x = ref(0);\n//   const y = ref(0);\n//   window.addEventListener(\"mousemove\", (event) => {\n//     x.value = event.pageX;\n//     y.value = event.pageY;\n//   });\n//   return { x, y };\n// }\n\n// The same shape without Vue: state + behaviour returned together.\nfunction useCounter(start = 0) {\n  let value = start;\n  return { get value() { return value; }, increment: () => ++value };\n}\n\nconst counter = useCounter(5);\ncounter.increment();\nconsole.log(counter.value);",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     }
@@ -665,6 +785,8 @@
       "en": "SSR renders HTML per request, SSG pre-renders pages at build time, SPA renders in the browser only. Nuxt route rules allow mixing them per route.",
       "ar": "SSR يولّد الـ HTML عند كل طلب، SSG يولّد الصفحات وقت البناء، SPA يرسم في المتصفح فقط. و route rules في Nuxt تسمح بالدمج لكل مسار."
      },
+     "doc": "https://nuxt.com/docs/4.x/guide/concepts/rendering#universal-rendering",
+     "codeSnippet": "// Reference — Nuxt rendering modes, set per route in nuxt.config.ts\n\n// SSR (default): HTML rendered on every request\n// routeRules: { \"/\": { ssr: true } }\n\n// SSG: HTML pre-rendered at build time\n// routeRules: { \"/blog/**\": { prerender: true } }\n\n// SPA: no server HTML, rendered in the browser\n// routeRules: { \"/admin/**\": { ssr: false } }\n\nconsole.log(\"ssr: HTML per request\");\nconsole.log(\"ssg: HTML at build time\");\nconsole.log(\"spa: HTML in the browser\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -678,6 +800,8 @@
       "en": "The server HTML differs from the first client render, e.g. because of `Date.now()`, random values, or content that depends on browser-only state such as `window` or `localStorage`. Fix it with `onMounted`, `<ClientOnly>` or stable values.",
       "ar": "اختلاف الـ HTML القادم من السيرفر عن أول رسم في العميل، بسبب `Date.now()` أو قيم عشوائية أو محتوى يعتمد على حالة خاصة بالمتصفح مثل `window` أو `localStorage`. الحل: `onMounted` أو `<ClientOnly>` أو قيم ثابتة."
      },
+     "doc": "https://vuejs.org/guide/scaling-up/ssr.html#hydration-mismatch",
+     "codeSnippet": "// Reference — a hydration mismatch happens when the server HTML\n// and the first client render do not match.\n\n// <template>\n//   <p>{{ new Date().toLocaleTimeString() }}</p>\n// </template>\n\n// Render time-dependent values on the client only:\n// <ClientOnly><p>{{ new Date().toLocaleTimeString() }}</p></ClientOnly>\n\nconsole.log(\"server: <p>10:00:01</p>\");\nconsole.log(\"client: <p>10:00:02</p>\");\nconsole.log(\"Vue discards the mismatched subtree and re-creates it.\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -691,6 +815,8 @@
       "en": "`useFetch` is `useAsyncData` + `$fetch`, with the server payload transferred to the client and request dedupe. `useAsyncData` wraps any async function. A bare `$fetch` in a component runs on both server and client, because the payload isn’t transferred.",
       "ar": "`useFetch` هي `useAsyncData` + `$fetch` مع نقل نتيجة السيرفر للعميل ومنع تكرار الطلبات. `useAsyncData` تغلّف أي دالة async. أما `$fetch` وحدها داخل المكوّن فتُنفَّذ على السيرفر والعميل معا لأن النتيجة لا تُنقل."
      },
+     "doc": "https://nuxt.com/docs/4.x/getting-started/data-fetching#the-need-for-usefetch-and-useasyncdata",
+     "codeSnippet": "// Reference — Nuxt composables, not runnable here.\n\n// $fetch: a fetch wrapper without SSR state transfer\n// const user = await $fetch(\"/api/user/1\");\n\n// useAsyncData: runs a handler, dedupes, serialises the result to the client\n// const { data } = await useAsyncData(\"user\", () => $fetch(\"/api/user/1\"));\n\n// useFetch: useAsyncData + $fetch in one call\n// const { data } = await useFetch(\"/api/user/1\");\n\n// The idea in plain JavaScript:\nconst request = (path) => Promise.resolve({ path, name: \"Ada\" });\nrequest(\"/api/user/1\").then((user) => console.log(\"resolved:\", user));",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -704,6 +830,8 @@
       "en": "Render on the server (SSR/SSG) and set per-page meta with `useSeoMeta` / `useHead`, plus canonical URLs, Open Graph tags, a sitemap and structured data.",
       "ar": "بالرسم على السيرفر (SSR/SSG) وضبط الـ meta لكل صفحة بـ `useSeoMeta` / `useHead`، مع canonical وOpen Graph وsitemap وstructured data."
      },
+     "doc": "https://nuxt.com/docs/4.x/getting-started/seo-meta#useseometa",
+     "codeSnippet": "// Reference — Nuxt head management.\n\n// useHead({ title: \"Home\", meta: [{ name: \"description\", content: \"…\" }] });\n\n// useSeoMeta({\n//   title: \"Home\",\n//   description: \"…\",\n//   ogTitle: \"Home\",\n//   twitterCard: \"summary_large_image\",\n// });\n\n// These tags only exist in the rendered HTML, so check the page source:\ndocument.title = \"Nuxt SEO demo\";\nconst meta = document.createElement(\"meta\");\nmeta.name = \"description\";\nmeta.content = \"Set with useSeoMeta in Nuxt\";\ndocument.head.appendChild(meta);\n\nconsole.log(document.title, document.querySelector('meta[name=\"description\"]').content);",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     }
@@ -726,6 +854,8 @@
       "en": "A lightweight JS copy of the UI. React diffs the new tree against the old one (reconciliation) and applies only the minimal real DOM changes.",
       "ar": "نسخة JS خفيفة من الواجهة. يقارن React الشجرة الجديدة بالقديمة (reconciliation) ويطبق أقل تغييرات ممكنة على الـ DOM الحقيقي."
      },
+     "doc": "https://react.dev/learn/render-and-commit#step-2-react-renders-your-components",
+     "codeSnippet": "// Reference — React components need React to run.\n\n// function Counter() {\n//   const [count, setCount] = useState(0);\n//   return <button onClick={() => setCount(count + 1)}>{count}</button>;\n// }\n\n// React renders a description, diffs it, then commits the minimum DOM changes:\nconst view = (count) => ({ type: \"button\", props: { children: String(count) } });\n\nconsole.log(view(0));\nconsole.log(view(1));\nconsole.log(\"Only the changed text node is committed to the real DOM.\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -739,6 +869,8 @@
       "en": "`useEffect` usually runs after the browser paints (most side effects). `useLayoutEffect` runs synchronously after DOM updates but before paint, for measuring layout and avoiding flicker.",
       "ar": "`useEffect` تعمل غالبا بعد رسم المتصفح للشاشة (أغلب الـ side effects). و `useLayoutEffect` تعمل بشكل متزامن بعد تحديث الـ DOM وقبل الرسم، لقياس التخطيط وتجنب الوميض."
      },
+     "doc": "https://react.dev/reference/react/useLayoutEffect#measuring-layout-before-the-browser-repaints-the-screen",
+     "codeSnippet": "// Reference — both are React hooks.\n\n// useEffect(() => { ... });        // after paint, not blocking\n// useLayoutEffect(() => { ... });  // before paint, blocking\n\n// The order React follows:\nconsole.log(\"1. render\");\nconsole.log(\"2. layout effects run before the browser paints\");\nsetTimeout(() => console.log(\"3. passive effects (useEffect) run after paint\"), 0);",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -752,8 +884,25 @@
       "en": "Keep state close to where it’s used, split components, and use `React.memo` for components, `useMemo` for values and `useCallback` for functions — only where profiling shows a need (the React Compiler can automate much of this).",
       "ar": "اجعل الـ state قريبًا من مكان استخدامه، وقسّم المكونات، واستخدم `React.memo` للمكونات و `useMemo` للقيم و `useCallback` للدوال — فقط عند الحاجة بعد الـ profiling (ويمكن للـ React Compiler أتمتة جزء كبير من ذلك)."
      },
+     "doc": "https://react.dev/reference/react/memo#skipping-re-rendering-when-props-are-unchanged",
+     "codeSnippet": "// Reference — React decides what re-renders.\n\n// const Child = memo(function Child({ value }) { ... });\n// const onClick = useCallback(() => setOpen(true), []);\n// const sorted = useMemo(() => items.slice().sort(), [items]);\n\n// The comparison memo does, in plain JavaScript:\nconst sameProps = (previous, next) =>\n  Object.keys(previous).length === Object.keys(next).length &&\n  Object.keys(previous).every((key) => Object.is(previous[key], next[key]));\n\nconsole.log(\"same values:\", sameProps({ value: 1 }, { value: 1 }));\nconsole.log(\"new array each render:\", sameProps({ items: [1] }, { items: [1] }));",
      "updated": "2026-11-30",
      "reviewed": "2026-11-30"
+    },
+    {
+     "id": "what-is-purecomponent-in-react",
+     "q": {
+      "en": "What is `PureComponent` in React?",
+      "ar": "ما هو الـ `PureComponent` في React؟"
+     },
+     "a": {
+      "en": "`PureComponent` is a base class for class components that skips re-rendering when props and state are shallowly equal, like a built-in `shouldComponentUpdate`. Class components are not recommended for new code, so function components use `memo` instead; both still re-render when a context they use changes.",
+      "ar": "الـ `PureComponent` هو class أساسي للـ class components يتخطى إعادة الـ render عندما تكون الـ props والـ state متساوية بمقارنة سطحية (shallow)، مثل `shouldComponentUpdate` جاهز. لا يُنصح بالـ class components في الكود الجديد، لذا تستخدم الـ function components الـ `memo` بدلًا منه، وكلاهما يعيد الـ render إذا تغير context يستخدمه."
+     },
+     "doc": "https://react.dev/reference/react/PureComponent#skipping-unnecessary-re-renders-for-class-components",
+     "codeSnippet": "// Reference — class components are legacy, but PureComponent is still asked about.\n\n// class Panel extends PureComponent {\n//   render() { return <p>{this.props.title}</p>; }\n// }\n\n// It behaves like shouldComponentUpdate with a shallow comparison:\nconst shallowEqual = (previous, next) =>\n  Object.keys(previous).length === Object.keys(next).length &&\n  Object.keys(previous).every((key) => Object.is(previous[key], next[key]));\n\nconsole.log(shallowEqual({ title: \"A\" }, { title: \"A\" }));\nconsole.log(shallowEqual({ items: [1] }, { items: [1] }));   // new array, so it re-renders",
+     "updated": "2026-12-06",
+     "reviewed": "2026-12-06"
     },
     {
      "id": "controlled-vs-uncontrolled-components",
@@ -765,8 +914,25 @@
       "en": "Controlled inputs keep their value in React state (`value` + `onChange`). Uncontrolled inputs keep it in the DOM and are read through a `ref`.",
       "ar": "الـ Controlled تحفظ قيمتها في state الخاص بـ React (`value` + `onChange`). والـ Uncontrolled تحفظها في الـ DOM وتُقرأ عبر `ref`."
      },
+     "doc": "https://react.dev/reference/react-dom/components/input#controlling-an-input-with-a-state-variable",
+     "codeSnippet": "// Reference — React inputs.\n\n// <input value={name} onChange={(event) => setName(event.target.value)} />  // controlled\n// <input defaultValue=\"Ada\" ref={inputRef} />                              // uncontrolled\n\n// Why the controlled one needs state:\nconst state = { name: \"Ada\" };\nconst input = document.createElement(\"input\");\ninput.value = state.name;\ndocument.body.appendChild(input);\n\nstate.name = \"Grace\";   // without a re-render the DOM never learns about it\nconsole.log(\"state:\", state.name, \"dom:\", input.value);",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
+    },
+    {
+     "id": "usestate-vs-useref-in-react-when-do-you-use-each",
+     "q": {
+      "en": "`useState` vs `useRef` in React: when do you use each?",
+      "ar": "الفرق بين `useState` و `useRef` في React ومتى تستخدم كلًا منهما؟"
+     },
+     "a": {
+      "en": "Both keep a value between renders, but updating state with its `set` function triggers a re-render, while changing `ref.current` does not. Use `useState` for values shown on screen and `useRef` for values not needed for rendering, such as timer ids or DOM nodes (`inputRef.current.focus()`), and avoid reading `ref.current` during render.",
+      "ar": "كلاهما يحتفظ بقيمة بين الـ renders، لكن تحديث الـ state عبر دالة `set` يسبب إعادة render، بينما تغيير `ref.current` لا يسبب ذلك. استخدم `useState` للقيم التي تظهر على الشاشة و `useRef` للقيم التي لا يحتاجها الـ render مثل معرّفات الـ timers أو عناصر الـ DOM (`inputRef.current.focus()`)، وتجنب قراءة `ref.current` أثناء الـ render."
+     },
+     "doc": "https://react.dev/learn/referencing-values-with-refs#differences-between-refs-and-state",
+     "codeSnippet": "// Reference — React hooks.\n\n// const [count, setCount] = useState(0);   // change → re-render\n// const ref = useRef(0); ref.current++;    // change → no re-render\n\n// The difference, modelled in plain JavaScript:\nfunction useState(initial) {\n  let value = initial;\n  return [() => value, (next) => { value = next; console.log(\"re-render scheduled\"); }];\n}\n\nconst [readCount, setCount] = useState(0);\nsetCount(readCount() + 1);\n\nconst ref = { current: 0 };   // mutable and silent\nref.current += 1;\n\nconsole.log(\"ref.current:\", ref.current);",
+     "updated": "2026-12-06",
+     "reviewed": "2026-12-06"
     },
     {
      "id": "context-vs-redux-zustand",
@@ -778,6 +944,8 @@
       "en": "Context passes values down and re-renders all consumers on change, so it fits low-frequency data (theme, auth). Redux/Zustand give selectors, middleware and devtools for complex, frequently changing state.",
       "ar": "الـ Context يمرر القيم للأسفل ويعيد رسم كل المستهلكين عند التغيير فهو مناسب للبيانات قليلة التغير (theme, auth). أما Redux/Zustand ففيهما selectors وmiddleware وdevtools للحالة المعقدة كثيرة التغير."
      },
+     "doc": "https://react.dev/learn/passing-data-deeply-with-context#before-you-use-context",
+     "codeSnippet": "// Reference — React state management.\n\n// useContext(Theme)          → nearest provider; every consumer re-renders on change\n// Redux / Zustand            → state outside React, selectors, devtools\n\n// The selector idea in plain JavaScript:\nconst store = { user: { name: \"Ada\" }, theme: \"dark\" };\nconst selectUserName = (state) => state.user.name;\n\nstore.theme = \"light\";               // an unrelated slice changed\nconsole.log(selectUserName(store));  // \"Ada\": a selector can skip that re-render",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -791,8 +959,25 @@
       "en": "Keys help React identify each item in a list so it can match items across re-renders when they are added, removed or reordered. Use a stable, unique ID from your data, never a random value or the array index if the list can change.",
       "ar": "تساعد الـ keys React في تحديد كل عنصر في القائمة لمطابقة العناصر بين عمليات إعادة الرسم عند الإضافة أو الحذف أو إعادة الترتيب. استخدم معرفًا مستقرًا وفريدًا من بياناتك، ولا تستخدم قيمة عشوائية أو فهرس المصفوفة إذا كانت القائمة قابلة للتغيير."
      },
+     "doc": "https://react.dev/learn/rendering-lists#why-does-react-need-keys",
+     "codeSnippet": "// Reference — React list rendering.\n\n// items.map((item) => <li key={item.id}>{item.name}</li>);\n\n// Keys let React match items across renders instead of guessing by position.\nconst before = [{ id: \"a\", text: \"A\" }, { id: \"b\", text: \"B\" }];\nconst after = [{ id: \"new\", text: \"New\" }, ...before];\n\nconst byId = (list) => Object.fromEntries(list.map((item) => [item.id, item.text]));\n\nconsole.log(\"before:\", byId(before));\nconsole.log(\"after:\", byId(after));\nconsole.log(\"'A' keeps its identity even after inserting at the top.\");",
      "updated": "2026-11-30",
      "reviewed": "2026-11-30"
+    },
+    {
+     "id": "what-are-fragments-in-react-and-why-use-them",
+     "q": {
+      "en": "What are Fragments in React and why use them?",
+      "ar": "ما هي الـ Fragments في React ولماذا تُستخدم؟"
+     },
+     "a": {
+      "en": "A Fragment (`<>...</>` or `<Fragment>`) groups several elements without adding a wrapper DOM node, so layout and styles are unaffected. Use the explicit `<Fragment>` form when a `key` is needed, for example when rendering a list.",
+      "ar": "الـ Fragment (`<>...</>` أو `<Fragment>`) يجمع عدة عناصر دون إضافة عنصر DOM مغلِّف، فلا يتأثر الـ layout ولا الـ styles. استخدم الصيغة الصريحة `<Fragment>` عندما تحتاج `key`، مثلًا عند عرض قائمة."
+     },
+     "doc": "https://react.dev/reference/react/Fragment#returning-multiple-elements",
+     "codeSnippet": "// Reference — React fragments.\n\n// return <><Header /><List /></>;            // no extra wrapper element\n// return <Fragment key={id}>…</Fragment>;   // keyed fragment inside a list\n\n// The DOM difference in plain JavaScript:\nconst wrapper = document.createElement(\"div\");     // what a wrapper element adds\nwrapper.innerHTML = \"<p>one</p><p>two</p>\";\n\nconst fragment = document.createDocumentFragment(); // what a fragment avoids\nfragment.append(document.createElement(\"p\"), document.createElement(\"p\"));\n\ndocument.body.append(wrapper, ...fragment.children);\n\nconsole.log(\"wrapper children:\", wrapper.children.length, \"body children:\", document.body.children.length);",
+     "updated": "2026-12-06",
+     "reviewed": "2026-12-06"
     },
     {
      "id": "how-does-the-useeffect-dependency-array-work",
@@ -804,6 +989,8 @@
       "en": "With `[]` the effect runs once after mount (plus once in development). With no array it runs after every commit. With `[value]` it runs after mount and again whenever `value` changes, and React cleans up the previous run first.",
       "ar": "مع `[]` يُنفَّذ التأثير مرة واحدة عند تثبيت المكون (وبمرة إضافية في وضع التطوير). وبدون قائمة يُنفَّذ بعد كل عملية رسم. ومع `[value]` يُنفَّذ عند التثبيت وكذلك كلما تغيرت `value`، وينظّف React التشغيل السابق أولًا."
      },
+     "doc": "https://react.dev/reference/react/useEffect#specifying-reactive-dependencies",
+     "codeSnippet": "// Reference — React hook behaviour.\n\n// useEffect(() => { ... });                 // after every render\n// useEffect(() => { ... }, []);             // once on mount\n// useEffect(() => { ... }, [id, query]);    // when a dependency changes\n\n// The comparison React makes, in plain JavaScript:\nconst changed = (previous, next) =>\n  previous.length !== next.length ||\n  previous.some((value, index) => !Object.is(value, next[index]));\n\nconsole.log(\"[] first run:\", changed([], []));\nconsole.log(\"[1, 2] → [1, 3]:\", changed([1, 2], [1, 3]));",
      "updated": "2026-11-30",
      "reviewed": "2026-11-30"
     }
@@ -826,6 +1013,8 @@
       "en": "Server Components render on the server and their code isn’t sent to the browser. Add `\"use client\"` only when you need state, effects, event handlers or browser APIs.",
       "ar": "الـ Server Components تُرسم على السيرفر ولا يُرسل كودها للمتصفح. أضف `\"use client\"` فقط عند الحاجة للـ state أو الـ effects أو معالجات الأحداث أو browser APIs."
      },
+     "doc": "https://nextjs.org/docs/app/getting-started/server-and-client-components#when-to-use-server-and-client-components",
+     "codeSnippet": "// Reference — Next.js App Router.\n\n// app/page.tsx is a Server Component by default:\n// export default async function Page() {\n//   const posts = await fetch(\"https://api.example.com/posts\").then((r) => r.json());\n//   return <List posts={posts} />;\n// }\n\n// \"use client\" opts a file into the browser:\n// \"use client\";\n// export default function Counter() {\n//   const [count, setCount] = useState(0);\n//   return <button onClick={() => setCount(count + 1)}>{count}</button>;\n// }\n\nconsole.log(\"server: async data, secrets, no DOM APIs\");\nconsole.log(\"client: state, effects, event handlers, browser APIs\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -839,6 +1028,8 @@
       "en": "App Router (`app/`) is built on React Server Components with nested layouts, streaming and Server Actions. Pages Router uses `getServerSideProps` / `getStaticProps`.",
       "ar": "الـ App Router (`app/`) مبني على React Server Components مع layouts متداخلة وstreaming وServer Actions. أما Pages Router فيستخدم `getServerSideProps` / `getStaticProps`."
      },
+     "doc": "https://nextjs.org/docs#app-router-and-pages-router",
+     "codeSnippet": "// Reference — Next.js file-system routing.\n\n// App Router (app/): Server Components, nested layouts, streaming, Server Actions\n// app/dashboard/page.tsx\n\n// Pages Router (pages/): the original model, still supported\n// pages/dashboard.tsx\n\nconsole.log(\"app/blog/[slug]/page.tsx → /blog/:slug\");\nconsole.log(\"pages/blog/[slug].tsx    → /blog/:slug\");\nconsole.log(\"The App Router adds layouts, loading and error files per segment.\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -852,6 +1043,8 @@
       "en": "Static pages are regenerated in the background after a time window (`revalidate`) or on demand (`revalidatePath` / `revalidateTag`), so you get static speed with fresh data.",
       "ar": "تُعاد توليد الصفحات الثابتة في الخلفية بعد مدة (`revalidate`) أو عند الطلب (`revalidatePath` / `revalidateTag`)، فتحصل على سرعة الـ static مع بيانات حديثة."
      },
+     "doc": "https://nextjs.org/docs/app/guides/incremental-static-regeneration#time-based-revalidation",
+     "codeSnippet": "// Reference — Incremental Static Regeneration in the App Router.\n\n// export const revalidate = 60;                 // time based\n\n// import { revalidatePath, revalidateTag } from \"next/cache\";\n// revalidatePath(\"/blog\");                      // on demand\n// revalidateTag(\"posts\");\n\n// The cache timeline:\nconst page = { html: \"<h1>posts</h1>\", builtAt: \"10:00\" };\nconsole.log(\"served from the cache:\", page.builtAt);\n\npage.builtAt = \"10:01\";   // first request after revalidate rebuilds it\nconsole.log(\"rebuilt and cached again:\", page.builtAt);",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -865,6 +1058,8 @@
       "en": "Async functions marked `\"use server\"` that run on the server and can be called from forms or components, replacing many hand-written API routes for mutations. Treat them like public endpoints: validate input and check authorization.",
       "ar": "دوال async معلّمة بـ `\"use server\"` تعمل على السيرفر ويمكن استدعاؤها من الفورم أو المكونات، وتغني عن كثير من الـ API routes في عمليات التعديل. تعامل معها كأنها endpoints عامة: تحقق من المدخلات وصلاحيات المستخدم."
      },
+     "doc": "https://nextjs.org/docs/app/getting-started/mutating-data#what-are-server-functions",
+     "codeSnippet": "// Reference — Server Actions in the App Router.\n\n// \"use server\";\n// export async function createTodo(formData: FormData) {\n//   await db.todo.create({ data: { title: String(formData.get(\"title\")) } });\n//   revalidatePath(\"/todos\");\n// }\n\n// <form action={createTodo}><input name=\"title\" /><button>Add</button></form>\n\nconsole.log(\"client submits the form → POST to the server action\");\nconsole.log(\"server mutates data → revalidate → new HTML streamed back\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     }
@@ -887,6 +1082,8 @@
       "en": "LCP: optimize hero images, fonts and server response. CLS: reserve space for images/ads. INP: split long tasks, debounce handlers and ship less JavaScript.",
       "ar": "LCP: حسّن صورة الواجهة والخطوط واستجابة السيرفر. CLS: احجز مساحة للصور والإعلانات. INP: قسّم المهام الطويلة وقلل الـ JavaScript."
      },
+     "doc": "https://web.dev/articles/vitals#core-web-vitals",
+     "codeSnippet": "// Reference — measure first, then fix the metric that is failing.\n\nconsole.log(\"LCP: preload the hero image, compress it, serve it from a CDN\");\nconsole.log(\"CLS: reserve space for images, ads and fonts\");\nconsole.log(\"INP: split long tasks, defer work, ship less JavaScript\");\n\n// A long task blocks input handling:\nconst started = performance.now();\nwhile (performance.now() - started < 120) {}\nconsole.log(\"blocked the main thread for ~120ms, so INP suffers\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -900,6 +1097,8 @@
       "en": "XSS injects malicious scripts into your page: escape output, avoid `innerHTML`, use CSP. CSRF tricks a logged-in user into sending requests: use SameSite cookies and CSRF tokens.",
       "ar": "الـ XSS يحقن سكريبت خبيث في صفحتك: اعمل escape للمخرجات وتجنب `innerHTML` واستخدم CSP. والـ CSRF يخدع مستخدما مسجلا ليرسل طلبات: استخدم SameSite cookies وCSRF tokens."
      },
+     "doc": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#introduction",
+     "codeSnippet": "// Reference — the defences live in your rendering and your server.\n\nconst userInput = '<img src=x onerror=\"alert(1)\">';\n\n// XSS: escape output so the browser never parses it as markup\nconst escaped = userInput\n  .replace(/&/g, \"&amp;\")\n  .replace(/</g, \"&lt;\")\n  .replace(/>/g, \"&gt;\")\n  .replace(/\"/g, \"&quot;\");\n\nconsole.log(\"escaped:\", escaped);\n\n// CSRF: a request that rides an existing session\nconsole.log(\"defences: SameSite cookie + CSRF token + Origin check\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     },
@@ -913,6 +1112,8 @@
       "en": "Organize by feature, keep shared UI in a design system, separate data-fetching from presentation, enforce TypeScript, linting and tests, and review code consistently.",
       "ar": "نظّم الكود حسب الـ feature، واجعل المكونات المشتركة في design system، وافصل جلب البيانات عن العرض، وفعّل TypeScript والـ linting والاختبارات، وراجع الكود باستمرار."
      },
+     "doc": "https://nextjs.org/docs/app/getting-started/project-structure#organizing-your-project",
+     "codeSnippet": "// Reference — feature-first structure with shared building blocks.\nconst structure = {\n  \"src/app/\": [\"routes/\", \"providers/\"],\n  \"src/features/checkout/\": [\"ui/\", \"api/\", \"model/\", \"index.ts\"],\n  \"src/shared/ui/\": [\"Button\", \"Dialog\"],\n  \"src/shared/lib/\": [\"format.ts\", \"fetch.ts\"],\n};\n\nconsole.log(structure);\nconsole.log(\"Imports only point from features to shared, never the other way around.\");",
      "updated": "2026-11-29",
      "reviewed": "2026-11-29"
     }

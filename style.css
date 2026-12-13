@@ -28,6 +28,10 @@ details.l-en{direction:ltr}details.l-ar{direction:rtl}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tools button,.tools a{font-size:.85rem;padding:4px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--accent);text-decoration:none;font-weight:600;cursor:pointer}
 .tools button:hover,.tools a:hover{background:var(--accent-soft)}
+.tools a.doc{display:inline-flex;align-items:center;gap:6px}
+.tools a.doc .ic-doc{display:block;width:15px;height:15px;flex:none;opacity:.85}
+.tools a.code{display:inline-flex;align-items:center;gap:6px}
+.tools a.code .ic-code{display:block;width:15px;height:15px;flex:none;opacity:.85}
 
 /* meta row + copy */
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);font-size:.75rem;color:var(--muted)}
